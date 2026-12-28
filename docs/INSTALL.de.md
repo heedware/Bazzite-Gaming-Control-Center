@@ -10,7 +10,7 @@ Installiere Bazzite, starte Steam einmal und melde dich an. LACT mit laufendem D
 
 ## 2 · Prüfen und installieren
 
-Lade im [GitHub-Release](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.1) das Archiv **Bazzite-Gaming-Control-Center-v1.1.1.zip** und **SHA256SUMS** in denselben Ordner. Dort kannst du die Datei mit `sha256sum -c SHA256SUMS` prüfen. Entpacke sie und öffne den Ordner mit der Datei VERSION in Konsole.
+Lade im [GitHub-Release](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.2) das Archiv **Bazzite-Gaming-Control-Center-v1.1.2.zip** und **SHA256SUMS** in denselben Ordner. Dort kannst du die Datei mit `sha256sum -c SHA256SUMS` prüfen. Entpacke sie und öffne den Ordner mit der Datei VERSION in Konsole.
 
 ```bash
 bash check.sh

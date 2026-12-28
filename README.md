@@ -1,6 +1,6 @@
 ![Bazzite Gaming Control Center with an example of its compact performance overlay](docs/img/en/banner.png)
 
-**English** · [Deutsch](README.de.md)　|　[Download v1.1.1](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.1)　|　[Installation](docs/INSTALL.en.md)　|　[Compatibility](docs/COMPATIBILITY.md)　|　[MIT](LICENSE)
+**English** · [Deutsch](README.de.md)　|　[Download v1.1.2](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.2)　|　[Installation](docs/INSTALL.en.md)　|　[Compatibility](docs/COMPATIBILITY.md)　|　[MIT](LICENSE)
 
 # Bazzite Gaming Control Center
 
@@ -63,7 +63,7 @@ All screenshots use sample data. Select an image to enlarge it.
 
 Designed around **Bazzite KDE, native Steam, Gamescope, a single AMD Radeon GPU, Ryzen and a USB DualSense**. Check the [hardware and software matrix](docs/COMPATIBILITY.md) before installing. This is an independent community project.
 
-1. Download the [release ZIP](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/download/v1.1.1/Bazzite-Gaming-Control-Center-v1.1.1.zip) and [checksum](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/download/v1.1.1/SHA256SUMS). Verify and extract the ZIP using the [setup guide](docs/INSTALL.en.md).
+1. Download the [release ZIP](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/download/v1.1.2/Bazzite-Gaming-Control-Center-v1.1.2.zip) and [checksum](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/download/v1.1.2/SHA256SUMS). Verify and extract the ZIP using the [setup guide](docs/INSTALL.en.md).
 2. Start Steam in desktop mode. Open a terminal in the extracted folder and run the commands below as your regular user.
 3. Return to Gaming Mode and launch **Sensor History** from your Steam library. The monitoring services start independently.
 

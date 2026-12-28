@@ -1,4 +1,4 @@
-# Tests · v1.1.1
+# Tests · v1.1.2
 
 | Prüfung / Check | Umfang / Scope |
 |---|---|
@@ -11,3 +11,9 @@
 **Limits.** The staging directory uses no live services. Tests do not write GPU settings. The complete setup with Steam and systemd on a freshly installed Bazzite system has not been tested. Check dependencies again when changing GPU, distribution or LACT version.
 
 `bash tests/run.sh` runs staging, offline release checks and both UI languages on the reference PC. · Der Testlauf prüft Installation im Testordner, simulierte Updates und beide Sprachen auf dem Referenzrechner.
+
+Test the SDL window and input loop on a virtual UHD display · Test auf einem virtuellen UHD-Bildschirm
+
+```bash
+BGCC_TEST_SCREEN=3840x2160 xvfb-run -a -s "-screen 0 3840x2160x24" python3 tests/controller.py
+```

@@ -237,9 +237,10 @@ def osd_page():
  text(74,765,tr('Left / right to adjust. Changes are saved immediately.','Links / rechts zum Ändern. Einstellungen werden sofort gespeichert.'),22,dim)
  text(923,223,tr('PREVIEW   /   SAMPLE DATA','VORSCHAU   /   BEISPIELWERTE'),21,mint,True)
  OPTIONS.update(settings);LIMITS.update({k:settings[k] for k in LIMITS})
- img=panel(dict(cpu=82,gpu=63,hot=93,mem=74,gpuw=247,cpuw=76,fan=1305,fps=116),[112,114,118,116,117,115,116,118,116,114,116,115,118,119,118,116,117,116,115,116,118,116,119,118,115,116,117,119,118,116],settings['size']*.013)
+ img=panel(dict(cpu=82,gpu=63,hot=93,mem=74,gpuw=247,cpuw=76,fan=1305,fps=116),[112,114,118,116,117,115,116,118,116,114,116,115,118,119,118,116,117,116,115,116,118,116,119,118,115,116,117,119,118,116],settings['size']*.013*render_scale)
+ img.set_device_scale(render_scale,render_scale)
  rect(920,251,598,487,'#293E56')
- x=1489-img.get_width();c.set_source_surface(img,x,275);c.paint()
+ x=1489-img.get_width()/render_scale;c.set_source_surface(img,x,275);c.paint()
  hint([('T',tr('Alerts','Warnungen')),('S',tr('Defaults','Standardwerte')),('O',tr('Back to Steam','Zurück zu Steam'))])
 def crash_page():
  if detail and reports:
@@ -369,7 +370,14 @@ def action(key):
  return True
 def expired():
  return modal=='test' and time.monotonic()>=deadline
-surface=cairo.ImageSurface(cairo.FORMAT_ARGB32,1600,900);c=cairo.Context(surface)
+def canvas(width,height):
+ # Keep the 1600 x 900 layout in logical units and rasterize at output density.
+ global surface,c,render_scale
+ render_scale=min(width/1600,height/900)
+ surface=cairo.ImageSurface(cairo.FORMAT_ARGB32,width,height)
+ surface.set_device_scale(render_scale,render_scale)
+ c=cairo.Context(surface)
+canvas(1600,900)
 def main():
  load()
  s=C.CDLL('libSDL2-2.0.so.0');P=C.c_void_p;I=C.c_int;S=C.c_char_p
@@ -378,16 +386,22 @@ def main():
  error=bind('GetError',S)
  bind('SetHint',I,S,S)(b'SDL_JOYSTICK_HIDAPI_PS5_RUMBLE',b'0')
  if s.SDL_Init(0x2020):raise RuntimeError(error())
- win=bind('CreateWindow',P,S,I,I,I,I,I)(tr('Sensor History','Sensorverlauf').encode(),0x2fff0000,0x2fff0000,1600,900,0x1001)
+ class Mode(C.Structure):
+  _fields_=[('format',C.c_uint),('w',I),('h',I),('rate',I),('data',P)]
+ mode=Mode()
+ if bind('GetDesktopDisplayMode',I,I,P)(0,C.byref(mode))!=0:raise RuntimeError(error())
+ win=bind('CreateWindow',P,S,I,I,I,I,I)(tr('Sensor History','Sensorverlauf').encode(),0x2fff0000,0x2fff0000,mode.w,mode.h,0x3001)
  if not win:raise RuntimeError(error())
  s.SDL_ShowCursor(0)
  ren=bind('CreateRenderer',P,P,I,I)(win,-1,0)
  if not ren:raise RuntimeError(error())
- bind('RenderSetLogicalSize',I,P,I,I)(ren,1600,900)
- tex=bind('CreateTexture',P,P,I,I,I,I)(ren,0x16362004,0,1600,900)
- if not tex:raise RuntimeError(error())
+ output=bind('GetRendererOutputSize',I,P,P,P)
+ create=bind('CreateTexture',P,P,I,I,I,I)
+ destroy=bind('DestroyTexture',None,P)
+ logical=bind('RenderSetLogicalSize',I,P,I,I)
+ tex=None
+ size=None
  update_texture=bind('UpdateTexture',I,P,P,P,I);copy=bind('RenderCopy',I,P,P,P,P);present=bind('RenderPresent',None,P);clear=bind('RenderClear',I,P)
- pixels=(C.c_char*(1600*900*4)).from_buffer(surface.get_data())
  openpad=bind('GameControllerOpen',P,I);close=bind('GameControllerClose',None,P)
  attached=bind('GameControllerGetAttached',I,P);button=bind('GameControllerGetButton',I,P,I);axis=bind('GameControllerGetAxis',C.c_int16,P,I)
  pads=[];count=0;dirty=True;held={};focused=True
@@ -438,7 +452,24 @@ def main():
    last=now;dirty=True
    if message and now>=until:globals()['message']=''
   if dirty:
-   draw();surface.flush();update_texture(tex,None,pixels,6400);clear(ren);copy(ren,tex,None,None);present(ren);dirty=False
+   w,h=I(),I()
+   if output(ren,C.byref(w),C.byref(h))!=0:raise RuntimeError(error())
+   if min(w.value,h.value)<=0:
+    time.sleep(.1);continue
+   # Letterbox other aspect ratios, with a maximum UHD backing texture.
+   unit=max(1,min(240,w.value//16,h.value//9))
+   target=(16*unit,9*unit)
+   if target!=size:
+    if tex:destroy(tex)
+    tex=create(ren,0x16362004,0,*target)
+    if not tex or logical(ren,*target)!=0:raise RuntimeError(error())
+    canvas(*target)
+    stride=surface.get_stride()
+    pixels=(C.c_char*(stride*target[1])).from_buffer(surface.get_data())
+    size=target
+   draw();surface.flush()
+   if update_texture(tex,None,pixels,stride)!=0:raise RuntimeError(error())
+   clear(ren);copy(ren,tex,None,None);present(ren);dirty=False
   time.sleep(.025)
 if __name__=='__main__':
  try:main()

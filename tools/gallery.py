@@ -59,7 +59,7 @@ for j,col in enumerate([mint,(.72,.52,1)]):
   y=433+j*41-18*math.sin(i*.085)-9*math.sin(i*.315+j)-3*math.sin(i*1.6)-32*(i>200)
   c.line_to(i*4,y)
  c.stroke()
-text(80,99,'BAZZITE    /    GAMESCOPE                                   v1.1.1',28,mint)
+text(80,99,'BAZZITE    /    GAMESCOPE                                   v1.1.2',28,mint)
 text(74,212,'Gaming Control',89);text(74,307,'Center',89)
 text(80,373,'DualSense     +     KDE Plasma     +     LACT',30,(.67,.77,.88))
 p=panel(dict(cpu=59,gpu=62,hot=78,mem=74,cpuw=64,gpuw=238,fan=1285,fps=117),[113,116,118,116,117,118,119,118,115,116,117,114,112,111,113,116,118,119,120,119,117,116,114,115,117,116,119,117,118,117],1.54)

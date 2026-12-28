@@ -2,7 +2,7 @@
 import ctypes as C
 import os, runpy, sys, tempfile
 from pathlib import Path
-os.environ.update(SDL_VIDEODRIVER='dummy',SDL_RENDER_DRIVER='software',SDL_JOYSTICK_HIDAPI='0',SDL_JOYSTICK_DEVICE='/dev/null')
+os.environ.update(SDL_VIDEODRIVER='x11' if os.getenv('BGCC_TEST_SCREEN') else 'dummy',SDL_RENDER_DRIVER='software',SDL_JOYSTICK_HIDAPI='0',SDL_JOYSTICK_DEVICE='/dev/null')
 src=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/'app'
 sys.path.insert(0,str(src))
 import tv_backend as backend
@@ -37,4 +37,8 @@ with tempfile.TemporaryDirectory() as tmp:
     g['time']=SimpleNamespace(sleep=tick,monotonic=time.monotonic,time=time.time)
     g['main']()
     assert seen[::2]==[0,1,2,3,4,0,4,3,2,1,0],seen
+    if os.getenv('BGCC_TEST_SCREEN'):
+        actual=f"{g['surface'].get_width()}x{g['surface'].get_height()}"
+        assert actual==os.environ['BGCC_TEST_SCREEN'],actual
+        print(actual)
     print('SDL R1/L1 and exit OK')

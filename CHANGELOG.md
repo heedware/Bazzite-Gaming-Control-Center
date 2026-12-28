@@ -1,5 +1,9 @@
 # Versionen · Releases
 
+## 1.1.2
+
+Controller menus now render at up to 4K UHD. · Controller-Menüs werden jetzt mit bis zu 4K UHD gezeichnet.
+
 ## 1.1.1
 
 Fixed a crash when switching tabs with R1 or L1. A virtual SDL controller now tests the full input loop.
