@@ -83,6 +83,8 @@ Use `bash install.sh --chatgpt` in place of the second command if you have the s
 
 Readings and crash reports stay local. The updater contacts GitHub only when requested. The optional ChatGPT app uses its own account and network connection. Never attach unreviewed logs to public issues.
 
+[Contributing](CONTRIBUTING.md) · [Report a vulnerability privately](SECURITY.md)
+
 [Restore, update or uninstall](docs/INSTALL.en.md) · [Test coverage](docs/TESTS.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/heedware/Bazzite-Gaming-Control-Center/issues)
 
 Released under the [MIT License](LICENSE). Third-party software, game names and trademarks belong to their respective owners. No affiliation with Bazzite, Valve, MangoHud, LACT, Sony or OpenAI is implied.

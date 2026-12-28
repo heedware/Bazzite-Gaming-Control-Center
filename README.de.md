@@ -83,6 +83,8 @@ Für die separat installierte ChatGPT-Desktop-App den zweiten Befehl durch `bash
 
 Messungen und Absturzberichte bleiben lokal. Die Updateprüfung kontaktiert GitHub nur auf Wunsch. Die optionale ChatGPT-App verwendet ihr eigenes Konto und ihre eigene Netzwerkverbindung. Prüfe Protokolle vor einer Veröffentlichung auf private Angaben.
 
+[Mitwirken](CONTRIBUTING.md) · [Sicherheitslücke vertraulich melden](SECURITY.md)
+
 [Wiederherstellung, Update und Rückbau](docs/INSTALL.de.md) · [Testumfang](docs/TESTS.md) · [Versionshistorie](CHANGELOG.md) · [Problem melden](https://github.com/heedware/Bazzite-Gaming-Control-Center/issues)
 
 [MIT-Lizenz](LICENSE). Fremdsoftware, Spielnamen und Marken gehören ihren jeweiligen Inhabern. Bazzite, Valve, MangoHud, LACT, Sony und OpenAI sind keine Herausgeber dieses Projekts.
