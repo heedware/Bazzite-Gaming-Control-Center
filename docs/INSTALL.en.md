@@ -10,7 +10,7 @@ Start Steam and sign in once. GPU control needs a running LACT daemon. The integ
 
 ## 2 · Verify and install
 
-Download **Bazzite-Gaming-Control-Center-v1.1.0.zip** and **SHA256SUMS** into the same folder from the [GitHub release](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.0). Run `sha256sum -c SHA256SUMS` there. Extract the archive and open a terminal in the folder containing VERSION.
+Download **Bazzite-Gaming-Control-Center-v1.1.1.zip** and **SHA256SUMS** into the same folder from the [GitHub release](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.1). Run `sha256sum -c SHA256SUMS` there. Extract the archive and open a terminal in the folder containing VERSION.
 
 ```bash
 bash check.sh

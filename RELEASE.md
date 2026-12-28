@@ -1,21 +1,11 @@
-## Automatic temperature alerts in Gamescope
+## Controller navigation fix
 
-Leave the panel hidden. When CPU temperature exceeds **80 °C** or GPU hotspot exceeds **90 °C**, the full overlay appears for **five seconds** with the affected reading in orange. Adjust thresholds with your controller. Press **L3 + R3** for a manual look.
+Fixes a crash in v1.1.0 when switching tabs with R1 or L1. A virtual SDL controller now cycles through all five tabs in both directions and exits with Circle.
 
-![Example alert](https://raw.githubusercontent.com/heedware/Bazzite-Gaming-Control-Center/v1.1.0/docs/img/en/alerts.png)
+**If you cannot reach System**, close the app and switch to Desktop Mode. For managed installations, download the named ZIP and SHA256SUMS below, verify and extract the archive, then run `bash update.sh` from the extracted directory and restart. [Installation guide](https://github.com/heedware/Bazzite-Gaming-Control-Center/blob/v1.1.1/docs/INSTALL.en.md)
 
-An alternative for players who want more control than Gaming Mode’s MangoHud presets offer. Check FPS, temperatures, watts and GPU fan speed, revisit ten sessions, adjust LACT settings and review crash reports for two games. An optional ChatGPT launcher adds DualSense controls.
+## Korrektur der Controller-Bedienung
 
-**New in 1.1.0** · English and German menus, language detection, a System tab with opt-in updates, illustrated guides and MIT licensing.
+Behebt den Absturz aus v1.1.0 beim Wechsel der Reiter mit R1 oder L1. Ein virtueller SDL-Controller prüft jetzt alle fünf Reiter in beiden Richtungen und das Beenden mit Kreis.
 
-[Installation](https://github.com/heedware/Bazzite-Gaming-Control-Center/blob/v1.1.0/docs/INSTALL.en.md) · Download the named ZIP and SHA256SUMS below.
-
-## Automatische Temperaturwarnungen in Gamescope
-
-Bei **über 80 °C CPU** oder **über 90 °C GPU-Hotspot** erscheint das ausgeblendete OSD **fünf Sekunden** lang. Der betroffene Messwert leuchtet orange. Die Schwellen lassen sich per Controller ändern. **L3 + R3** schaltet die Anzeige manuell um.
-
-Neben FPS, Temperaturen, Watt und GPU-Lüfterdrehzahl bietet die App zehn Sitzungsverläufe, LACT-Einstellungen, Absturzberichte für zwei Spiele und optional einen ChatGPT-Starter.
-
-**Neu in 1.1.0** · Zweisprachige Menüs, Spracherkennung, System-Reiter mit optionaler Update-Prüfung, bebilderte Anleitungen und MIT-Lizenz.
-
-[Deutsche Anleitung](https://github.com/heedware/Bazzite-Gaming-Control-Center/blob/v1.1.0/docs/INSTALL.de.md)
+**Falls du System nicht erreichst**, schließe die App und wechsle in den Desktop-Modus. Bei einer verwalteten Installation lade das ZIP mit Versionsnummer und SHA256SUMS herunter, prüfe und entpacke das Archiv. Führe im entpackten Ordner `bash update.sh` aus und starte den Rechner neu. [Installationsanleitung](https://github.com/heedware/Bazzite-Gaming-Control-Center/blob/v1.1.1/docs/INSTALL.de.md)

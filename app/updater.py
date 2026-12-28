@@ -10,7 +10,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-VERSION = '1.1.0'
+VERSION = '1.1.1'
 PROJECT = 'Bazzite-Gaming-Control-Center'
 REPO = 'heedware/' + PROJECT
 API = 'https://api.github.com/repos/' + REPO

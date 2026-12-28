@@ -6,3 +6,4 @@ python3 tests/smoke.py
 python3 tests/releases.py
 BGCC_LANG=en python3 tests/ui.py
 BGCC_LANG=de python3 tests/ui.py
+python3 tests/controller.py

@@ -386,7 +386,7 @@ def main():
  bind('RenderSetLogicalSize',I,P,I,I)(ren,1600,900)
  tex=bind('CreateTexture',P,P,I,I,I,I)(ren,0x16362004,0,1600,900)
  if not tex:raise RuntimeError(error())
- update=bind('UpdateTexture',I,P,P,P,I);copy=bind('RenderCopy',I,P,P,P,P);present=bind('RenderPresent',None,P);clear=bind('RenderClear',I,P)
+ update_texture=bind('UpdateTexture',I,P,P,P,I);copy=bind('RenderCopy',I,P,P,P,P);present=bind('RenderPresent',None,P);clear=bind('RenderClear',I,P)
  pixels=(C.c_char*(1600*900*4)).from_buffer(surface.get_data())
  openpad=bind('GameControllerOpen',P,I);close=bind('GameControllerClose',None,P)
  attached=bind('GameControllerGetAttached',I,P);button=bind('GameControllerGetButton',I,P,I);axis=bind('GameControllerGetAxis',C.c_int16,P,I)
@@ -438,7 +438,7 @@ def main():
    last=now;dirty=True
    if message and now>=until:globals()['message']=''
   if dirty:
-   draw();surface.flush();update(tex,None,pixels,6400);clear(ren);copy(ren,tex,None,None);present(ren);dirty=False
+   draw();surface.flush();update_texture(tex,None,pixels,6400);clear(ren);copy(ren,tex,None,None);present(ren);dirty=False
   time.sleep(.025)
 if __name__=='__main__':
  try:main()

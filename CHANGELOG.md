@@ -1,5 +1,11 @@
 # Versionen · Releases
 
+## 1.1.1
+
+Fixed a crash when switching tabs with R1 or L1. A virtual SDL controller now tests the full input loop.
+
+Absturz beim Reiterwechsel mit R1 oder L1 behoben. Ein virtueller SDL-Controller prüft jetzt die vollständige Eingabeschleife.
+
 ## 1.1.0
 
 English default documentation, bilingual UI and galleries, opt-in updates under System, compatibility guide and MIT license.
