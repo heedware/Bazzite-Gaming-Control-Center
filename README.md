@@ -6,7 +6,11 @@
 
 **An independent community project by heedware.** Unaffiliated with Bazzite, Gamescope and GitHub.
 
-[Overlay settings in 4K](#overlay-settings) · [Upgrading from 1.1.x](docs/INSTALL.en.md#upgrading-from-11x)
+**Overlay settings**
+
+[![Overlay settings in Gamescope with live preview](docs/img/en/osd.png)](docs/img/en/overlay-settings-4k.png)
+
+[Overlay settings in 4K](docs/img/en/overlay-settings-4k.png) · [Explore all three sections](#overlay-settings) · [Upgrading from 1.1.x](docs/INSTALL.en.md#upgrading-from-11x)
 
 ## Keep the screen clear until you need a reading
 
@@ -21,8 +25,6 @@ I play on a TV with a controller. I wanted more control over size, content and t
 ## Overlay settings
 
 Use **L2 / R2** or **LT / RT** to move between three sections. The live preview responds immediately using sample data. Your preferences stay on your machine.
-
-![Appearance settings with live preview and shortcuts](docs/img/en/overlay-settings-4k.png)
 
 [Appearance in 4K](docs/img/en/overlay-settings-4k.png) · [Readings in 4K](docs/img/en/metrics.png) · [Alerts in 4K](docs/img/en/warnings.png)
 

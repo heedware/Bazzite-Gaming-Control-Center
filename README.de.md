@@ -6,7 +6,11 @@
 
 **Unabhängiges Community-Projekt von heedware.** Bazzite, Gamescope und GitHub sind nicht an der Entwicklung beteiligt.
 
-[OSD-Einstellungen in 4K](#osd-einstellungen) · [Umstieg von 1.1.x](docs/INSTALL.de.md#umstieg-von-11x)
+**OSD-Einstellungen**
+
+[![OSD-Einstellungen in Gamescope mit Live-Vorschau](docs/img/de/osd.png)](docs/img/de/overlay-settings-4k.png)
+
+[OSD-Einstellungen in 4K](docs/img/de/overlay-settings-4k.png) · [Alle drei Bereiche ansehen](#osd-einstellungen) · [Umstieg von 1.1.x](docs/INSTALL.de.md#umstieg-von-11x)
 
 ## Spielen ohne Daueranzeige
 
@@ -21,8 +25,6 @@ Ich spiele mit dem Controller am Fernseher. Die MangoHud-Voreinstellungen im Gam
 ## OSD-Einstellungen
 
 Wechsle mit **L2 / R2** oder **LT / RT** zwischen drei Bereichen. Die Vorschau zeigt Änderungen sofort mit Beispielwerten. Alle Einstellungen bleiben lokal gespeichert.
-
-![Darstellung mit Vorschau und Tastenbelegung](docs/img/de/overlay-settings-4k.png)
 
 [Darstellung in 4K](docs/img/de/overlay-settings-4k.png) · [Messwerte in 4K](docs/img/de/metrics.png) · [Warnungen in 4K](docs/img/de/warnings.png)
 
