@@ -10,8 +10,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-VERSION = '1.1.2'
-PROJECT = 'Bazzite-Gaming-Control-Center'
+VERSION = '1.2.0'
+PROJECT = 'Couch-Sensors-for-Bazzite-Gamescope'
 REPO = 'heedware/' + PROJECT
 API = 'https://api.github.com/repos/' + REPO
 REPO_ID = 1514976588

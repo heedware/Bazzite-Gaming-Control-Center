@@ -28,19 +28,36 @@ def title(app):
             return re.sub(r'[^\w .()+-]','',name)[:54]
         except (OSError,TypeError):pass
     return 'Steam '+app
+tools=('/sensorverlauf/spiel','/chatgpt-steam/start','/usr/bin/bazzite-updater','/usr/bin/boot-windows')
+def tool_ids():
+    ids=set()
+    for path in (steam/'userdata').glob('*/config/shortcuts.vdf'):
+        try:raw=path.read_bytes()
+        except OSError:continue
+        for match in re.finditer(rb'(?is)\x02appid\x00(.{4})\x01appname\x00[^\0]*\x00\x01exe\x00([^\0]*)',raw):
+            if any(name.encode() in match[2] for name in tools):
+                n=int.from_bytes(match[1],'little')
+                ids.update((str(n),str((n<<32)|0x2000000)))
+    return ids
+def game_files(directory):
+    ignored=tool_ids()
+    return sorted(p for p in directory.glob('*.csv')
+                  if (m:=re.fullmatch(r'\d{8}-\d{6}-\d{6}_(\d+)_.*\.csv',p.name)) and m[1] not in ignored)
 def start(app):
     folder.mkdir(parents=True,exist_ok=True)
     file=folder/(datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f_')+app+'_'+title(app)+'.csv')
     with file.open('x') as f:csv.writer(f).writerows([header,sample()])
-    files=sorted(p for p in folder.glob('*.csv') if re.fullmatch(r'\d{8}-\d{6}-\d{6}_\d+_.*\.csv',p.name))
+    files=game_files(folder)
     for old in files[:-10]:old.unlink(missing_ok=True)
     return file
 def events(lines,active):
+    ignored=None
     for line in lines:
         m=re.match(r'^\[[^]]+\] AppID (\d+) adding PID (\d+) as a tracked process',line)
         if m:
             app,pid=m.groups()
-            if any(name in line for name in ('/sensorverlauf/spiel','/chatgpt-steam/start','/usr/bin/bazzite-updater','/usr/bin/boot-windows')):
+            if ignored is None and int(app)>=2**31:ignored=tool_ids()
+            if any(name in line for name in tools) or (ignored and app in ignored):
                 active[app]=[False,set()]
             if app in active and active[app][0] is False:continue
             if app not in active:active[app]=[None,set()]
@@ -62,6 +79,7 @@ def main():
         except FileNotFoundError:pass
         now=time.monotonic()
         for app,(path,pids) in list(active.items()):
+            if path is False:continue
             if not any((Path('/proc')/pid).exists() for pid in pids):
                 del active[app];continue
             if first and not any(live(pid,app) for pid in pids):

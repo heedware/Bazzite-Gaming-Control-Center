@@ -1,4 +1,4 @@
-# Tests · v1.1.2
+# Tests · v1.2.0
 
 | Prüfung / Check | Umfang / Scope |
 |---|---|

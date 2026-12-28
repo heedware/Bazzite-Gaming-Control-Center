@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 import language
+from automatik import game_files
 from language import tr
 import ctypes as C, csv, datetime as dt, time, sys, os, math
 from pathlib import Path
@@ -36,7 +37,7 @@ def metric(v):return f'{v:.1f}'.replace('.',tr('.',','))+'°' if v!=None else '�
 def load():
  global sessions,idx
  sessions=[]
- for p in sorted(data.glob('*.csv'),reverse=True)[:10]:
+ for p in game_files(data)[::-1][:10]:
   rows=read(p)
   if rows:sessions.append((p.stem.split('_',2)[-1],rows))
  idx=min(idx,max(0,len(sessions)-1))
@@ -94,7 +95,7 @@ message='';modal='';deadline=0;allow=0;last_draw=0
 gpu_ready=False
 settings=backend.settings()
 listkeys=['enabled',*backend.fields]
-suffix=['',' °C',' °C',' s',' %',' %']
+suffix=['',' °C',' °C',' °C',' s',' %',' %']
 reports=[];lines=[];compare=False
 reportdir=backend.base/'berichte'
 def notice(msg):
@@ -104,7 +105,7 @@ def localize():
  global tabs,names,labels
  names=['GPU','Hotspot',tr('Video memory','Grafikspeicher'),'CPU']
  tabs=[tr('Sensor history','Sensorverlauf'),tr('Graphics card','Grafikkarte'),tr('Overlay settings','OSD-Einstellungen'),tr('Crash reports','Absturzberichte'),'System']
- labels=[tr('Automatic alerts','Automatische Warnungen'),tr('CPU above','CPU über'),tr('GPU hotspot above','GPU-Hotspot über'),tr('Alert duration','Anzeigedauer'),tr('Overlay size','OSD-Größe'),tr('Opacity','Deckkraft')]
+ labels=[tr('Automatic alerts','Automatische Warnungen'),tr('CPU above','CPU über'),tr('GPU hotspot above','GPU-Hotspot über'),tr('VRAM above','VRAM über'),tr('Alert duration','Anzeigedauer'),tr('Overlay size','OSD-Größe'),tr('Opacity','Deckkraft'),tr('Keyboard shortcut','Tastaturbelegung')]
 localize()
 import updater
 update=updater.Update()
@@ -137,7 +138,7 @@ def system_page():
        'checking':tr('Checking GitHub for a newer release…','Suche auf GitHub nach einer neueren Version…'),
        'current':tr('You have the latest stable version.','Die aktuelle stabile Version ist installiert.'),
        'ready':tr('Update available. Select Review to continue.','Update verfügbar. Mit Prüfen fortfahren.'),
-       'confirm':tr('Press Cross to download and install. Circle cancels.','Kreuz lädt und installiert das Update. Kreis bricht ab.'),
+       'confirm':tr('Download and install this version?','Diese Version herunterladen und installieren?'),
        'installing':tr('Verifying and installing. Please keep this window open.','Prüfung und Installation laufen. Bitte geöffnet lassen.'),
        'done':tr('Installed. Reboot to load all updated services.','Installiert. Zum Laden aller Dienste den Rechner neu starten.'),
        'offline':tr('Check failed. Verify the connection or try again later.','Suche fehlgeschlagen. Verbindung prüfen oder später erneut versuchen.'),
@@ -145,7 +146,7 @@ def system_page():
  version=update.release[0]+'   ·   ' if update.release else ''
  text(106,574,version+info[state],26,mint,True,1370)
  text(106,631,'github.com/'+updater.REPO,24,dim)
- text(106,690,tr('Left / right selects a language. Cross saves it for all views.','Links / rechts wählt die Sprache. Kreuz speichert sie für alle Ansichten.'),24,white)
+ text(106,690,tr('Select a language with left / right and confirm for all views.','Sprache mit links / rechts wählen und für alle Ansichten bestätigen.'),24,white)
  hint([('X',tr('Confirm','Bestätigen')),('O',tr('Cancel','Abbrechen') if state=='confirm' else tr('Back to Steam','Zurück zu Steam'))])
 
 def refreshgpu():
@@ -190,10 +191,7 @@ def top():
   x=145+j*262
   if j==tab:rect(x,26,252,57,'#163C3B',12);line(x+22,84,x+230,84,mint,3)
   text(x+15,63,name,22,mint if j==tab else dim,True,226)
-def hint(items):
- line(74,800,1526,800,'#30445B')
- for i,(key,what) in enumerate(items):
-  x=78+i*(1450/len(items));y=849
+def symbol(x,y,key):
   if key=='X':
    line(x,y-12,x+24,y+12,blue,4);line(x,y+12,x+24,y-12,blue,4)
   elif key=='O':
@@ -202,13 +200,20 @@ def hint(items):
    color('#F69ADC');c.rectangle(x+1,y-13,26,26);c.set_line_width(4);c.stroke()
   elif key=='T':
    line(x,y+12,x+15,y-14,mint,4);line(x+15,y-14,x+30,y+12,mint,4);line(x,y+12,x+30,y+12,mint,4)
-  else:text(x,858,key,24,mint,True)
-  text(x+(55 if len(key)==1 else 109),858,what,24,white,True)
+  elif key=='D-Pad':
+   line(x+15,y-16,x+15,y+16,mint,10);line(x,y,x+30,y,mint,10)
+  else:text(x,y+9,key,24,mint,True)
+def hint(items):
+ line(74,800,1526,800,'#30445B')
+ for i,(key,what) in enumerate(items):
+  x=78+i*(1450/len(items));y=849
+  symbol(x,y,key)
+  text(x+55,858,what,24,white,True)
 def row(i,y,label,value,width=860):
  on=i==cursor;k='#0C2133' if on else white
- rect(74,y,width,72,mint if on else '#18293B')
- text(99,y+46,label,26,k,True)
- text(74+width-242,y+46,('‹   '+value+'   ›') if on else value,26,k,True)
+ rect(74,y,width,63 if tab==2 else 72,mint if on else '#18293B')
+ text(99,y+(41 if tab==2 else 46),label,26,k,True)
+ text(74+width-242,y+(41 if tab==2 else 46),('‹   '+value+'   ›') if on else value,26,k,True)
 def gpu_page():
  text(74,157,tr('Graphics card','Grafikkarte'),48,white,True)
  if not gpu_ready:
@@ -224,23 +229,37 @@ def gpu_page():
  for n,(name,key,unit) in enumerate([('GPU','gpu',' °C'),('Hotspot','hot',' °C'),(tr('Power','Leistung'),'gpuw',' W'),(tr('Fan','Lüfter'),'fan',tr(' RPM',' U/min'))]):
   y=375+61*n;text(1008,y,name,27,dim);val=live.get(key)
   text(1287,y,str(round(val))+unit if val is not None else '–',27,white,True)
- text(77,593,tr('D-pad left / right   ·   Steps of 5 mV or 5 W','Steuerkreuz links / rechts   ·   5 mV oder 5 W pro Schritt'),24,dim)
+ symbol(80,584,'D-Pad');text(130,593,tr('Left / right   ·   Steps of 5 mV or 5 W','Links / rechts   ·   5 mV oder 5 W pro Schritt'),24,dim)
  rect(74,650,1452,108,'#172739')
  text(100,695,tr('Pending changes','Änderungen vorbereitet') if tuple(draft)!=active else tr('Current settings','Aktive Einstellungen'),26,mint,True)
- text(100,734,tr('Review changes before pressing Cross to start a timed test. Circle discards edits.','Erst nach Prüfung mit Kreuz startet ein befristeter Test. Kreis verwirft den Entwurf.'),24,white)
+ text(100,734,tr('Review the settings before starting the timed test.','Prüfe die Werte vor dem befristeten Test.'),24,white)
  hint([('X',tr('Review','Prüfen')),('S',tr('Stage defaults','Werkswerte wählen')),('O',tr('Discard','Verwerfen') if tuple(draft)!=active else tr('Back to Steam','Zurück zu Steam'))])
 def osd_page():
  text(74,155,tr('Overlay settings','OSD-Einstellungen'),46,white,True)
  for i,k in enumerate(listkeys):
-  v=(tr('Off','Aus') if backend.flag.exists() else tr('On','Ein')) if not i else f'{settings[k]:g}'.replace('.',tr('.',','))+suffix[i]
-  row(i,200+i*88,labels[i],v,785)
+  if k=='keyboard':
+   v=backend.keys[settings[k]] or tr('Off','Aus')
+   v={'INSERT':'Einfg','HOME':'Pos1','END':'Ende','SCROLLLOCK':'Rollen'}.get(v,v) if language.current=='de' else v
+  elif k=='mem' and not settings[k]:v=tr('Off','Aus')
+  else:v=(tr('Off','Aus') if backend.flag.exists() else tr('On','Ein')) if not i else f'{settings[k]:g}'.replace('.',tr('.',','))+suffix[i]
+  row(i,179+i*69,labels[i],v,785)
  text(74,765,tr('Left / right to adjust. Changes are saved immediately.','Links / rechts zum Ändern. Einstellungen werden sofort gespeichert.'),22,dim)
+ rect(920,618,598,159,'#142335')
+ text(945,655,tr('MANUAL TOGGLE','MANUELL EIN / AUS'),22,mint,True)
+ for x,k in [(946,'L3'),(1058,'R3')]:
+  rect(x,671,68,45,'#29415B',10);text(x+15,702,k,24,white,True)
+ text(1026,703,'+',26,mint,True)
+ text(1144,702,tr('Press both sticks','Beide Sticks drücken'),24,white,True)
+ text(945,755,tr('Keyboard shortcut also reaches the game.','Tastendruck geht auch ans Spiel.'),21,dim)
  text(923,223,tr('PREVIEW   /   SAMPLE DATA','VORSCHAU   /   BEISPIELWERTE'),21,mint,True)
  OPTIONS.update(settings);LIMITS.update({k:settings[k] for k in LIMITS})
- img=panel(dict(cpu=82,gpu=63,hot=93,mem=74,gpuw=247,cpuw=76,fan=1305,fps=116),[112,114,118,116,117,115,116,118,116,114,116,115,118,119,118,116,117,116,115,116,118,116,119,118,115,116,117,119,118,116],settings['size']*.013*render_scale)
+ img=panel(dict(cpu=82,gpu=63,hot=93,mem=74,gpuw=247,cpuw=76,fan=1305,fps=116),[112,114,118,116,117,115,116,118,116,114,116,115,118,119,118,116,117,116,115,116,118,116,119,118,115,116,117,119,118,116],settings['size']*.0096*render_scale)
  img.set_device_scale(render_scale,render_scale)
- rect(920,251,598,487,'#293E56')
- x=1489-img.get_width()/render_scale;c.set_source_surface(img,x,275);c.paint()
+ rect(920,245,598,357,'#293E56')
+ x=1489-img.get_width()/render_scale;c.set_source_surface(img,x,258);c.paint()
+ if listkeys[cursor]=='mem':
+  hint([('X',tr('VRAM alert on / off','VRAM-Warnung ein / aus')),('D-Pad',tr('Adjust threshold','Grenzwert ändern')),('O',tr('Back to Steam','Zurück zu Steam'))])
+  return
  hint([('T',tr('Alerts','Warnungen')),('S',tr('Defaults','Standardwerte')),('O',tr('Back to Steam','Zurück zu Steam'))])
 def crash_page():
  if detail and reports:
@@ -272,8 +291,8 @@ def dialog():
  else:
   text(267,485,tr('Undervolting may crash the game or the computer.','Zu wenig Spannung kann Spiele oder den Rechner zum Absturz bringen.'),25,'#FFBC84')
   text(267,528,tr('LACT reverts unconfirmed changes when the test ends.','LACT setzt unbestätigte Werte nach Ablauf des Tests zurück.'),25,dim)
- text(267,613,tr('Cross     ','Kreuz    ')+(tr('Keep','Behalten') if test else tr('Start test','Test starten')),27,blue,True)
- text(927,613,tr('Circle    Cancel','Kreis    Abbrechen'),27,'#FF918A',True)
+ symbol(267,604,'X');text(320,613,tr('Keep','Behalten') if test else tr('Start test','Test starten'),27,blue,True)
+ symbol(927,604,'O');text(980,613,tr('Cancel','Abbrechen'),27,'#FF918A',True)
 def draw():
  top()
  if tab==0:
@@ -355,6 +374,12 @@ def action(key):
   if key=='square':
    settings={k:v[0] for k,v in backend.fields.items()};backend.save(settings);backend.flag.unlink(missing_ok=True);notice(tr('Overlay defaults restored.','OSD-Standardwerte wiederhergestellt.'))
   elif cursor==0 and (dx or key=='open'):backend.toggle()
+  elif listkeys[cursor]=='mem' and (dx or key=='open'):
+   old=settings['mem']
+   if key=='open':settings['mem']=0 if old else 90
+   elif not old:settings['mem']=90 if dx>0 else 0
+   else:settings['mem']=min(110,old+dx) if old+dx>=60 else 0
+   backend.save(settings)
   elif dx:
    k=listkeys[cursor];_,lo,hi,step=backend.fields[k];settings[k]=min(hi,max(lo,settings[k]+step*dx));backend.save(settings)
  elif tab==3:

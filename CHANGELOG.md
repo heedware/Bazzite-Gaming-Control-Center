@@ -1,5 +1,11 @@
 # Versionen · Releases
 
+## 1.2.0 · Couch Sensors for Bazzite / Gamescope
+
+New repository address, steadier FPS display, animated fan, optional VRAM alerts and keyboard shortcut, controller symbols and session filtering.
+
+Neue Projektadresse, stabilere FPS-Anzeige, animierter Lüfter, optionale VRAM-Warnung und Tastaturbelegung, Controller-Symbole und gefilterte Spielsitzungen.
+
 ## 1.1.2
 
 Controller menus now render at up to 4K UHD. · Controller-Menüs werden jetzt mit bis zu 4K UHD gezeichnet.
@@ -16,7 +22,7 @@ English default documentation, bilingual UI and galleries, opt-in updates under 
 
 Englische Standarddokumentation, zweisprachige Oberfläche und Bilder, optionale Updates unter System, Kompatibilitätsübersicht und MIT-Lizenz.
 
-## [1.0.0](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.0.0)
+## [1.0.0](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/tag/v1.0.0)
 
 **Erste private Ausgabe · First private release**
 

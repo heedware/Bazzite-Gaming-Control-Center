@@ -7,8 +7,10 @@ base=Path.home()/'.local/share/sensorverlauf'
 prefs=base/'osd.json'
 flag=base/'hotspot-aus'
 # Default, minimum, maximum, increment
-fields={'cpu':(80,60,95,1),'hot':(90,65,110,1),'seconds':(5,2,20,1),
+fields={'cpu':(80,60,95,1),'hot':(90,65,110,1),'mem':(0,0,110,1),'seconds':(5,2,20,1),
         'size':(72.25,45,120,5),'opacity':(86,45,100,2)}
+keys=('',*(f'F{i}' for i in range(1,13)),'INSERT','HOME','END','PAUSE','SCROLLLOCK')
+fields['keyboard']=(0,0,len(keys)-1,1)
 def settings():
     try:
         values=json.loads(prefs.read_text())
@@ -18,6 +20,8 @@ def settings():
     for key,(default,lo,hi,step) in fields.items():
         v=values.get(key)
         result[key]=v if type(v) in (float,int) and lo<=v<=hi else default
+    if not 60<=result["mem"]<=110:result["mem"]=0
+    if type(result["keyboard"]) is not int:result["keyboard"]=0
     return result
 def save(values):
     base.mkdir(exist_ok=True,parents=True)

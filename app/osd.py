@@ -10,7 +10,13 @@ from Xlib import X
 import tv_backend as backend
 from hotspot import Overlay,find_screen
 
-def panel(values,history,scale=1):
+def rotor(c,angle):
+    c.save();c.translate(33,260);c.rotate(angle);c.set_source_rgb(194/255,153/255,1)
+    for i in range(5):
+        c.rotate(math.pi*2/5);c.new_path();c.move_to(1,-3);c.curve_to(10,-11,2,-17,-3,-9);c.line_to(-1,-3);c.fill()
+    c.arc(0,0,2,0,6.284);c.fill();c.restore()
+
+def panel(values,history,scale=1,angle=0):
     w,h=320,288
     surface=cairo.ImageSurface(cairo.FORMAT_ARGB32,math.ceil(w*scale),math.ceil(h*scale))
     c=cairo.Context(surface);c.scale(scale,scale)
@@ -24,7 +30,7 @@ def panel(values,history,scale=1):
     def value(key,suffix):
         v=values.get(key)
         if v is None:return '–'
-        if key in ('cpu','hot') and v>LIMITS[key]:return str(math.ceil(v*10)/10).removesuffix('.0').replace('.',tr('.',','))+suffix
+        if LIMITS.get(key) and v>LIMITS[key]:return str(math.ceil(v*10)/10).removesuffix('.0').replace('.',tr('.',','))+suffix
         return str(round(v))+suffix
     c.new_path()
     for i,(x,y) in enumerate([(301,19),(301,269),(19,269),(19,19)]):
@@ -52,23 +58,40 @@ def panel(values,history,scale=1):
         txt(299,y,value(key+'w',' W'),20,white,True)
     txt(20,199,'Hotspot',15,muted);txt(180,199,'VRAM',15,muted)
     txt(20,225,value('hot',' °C'),21,'#FFAC59' if (values.get('hot') or 0)>LIMITS['hot'] else white)
-    txt(180,225,value('mem',' °C'),21)
+    warm=LIMITS['mem'] and (values.get('mem') or 0)>LIMITS['mem']
+    if warm:highlight(174,202)
+    txt(180,225,value('mem',' °C'),21,'#FFAC59' if warm else white)
     line(160,189,160,224,white,1,.2)
-    c.save();c.translate(33,260);ink(purple)
-    for i in range(5):
-        c.rotate(math.pi*2/5);c.new_path();c.move_to(1,-3);c.curve_to(10,-11,2,-17,-3,-9);c.line_to(-1,-3);c.fill()
-    c.arc(0,0,2,0,6.284);c.fill();c.restore()
+    rotor(c,angle)
     txt(55,267,tr('GPU fan','GPU-Lüfter'),17,muted);txt(299,267,value('fan',tr(' RPM',' U/min')),19,white,True)
     surface.flush();return surface
 
 class Window(Overlay):
+    angle=0
+    next_spin=0
+    def spin(self,rpm,now):
+        # Only send the icon rectangle between sensor refreshes.
+        if not rpm or rpm<=0 or now<self.next_spin:return
+        self.next_spin=now+1/20
+        self.angle=(self.angle+min(.21,rpm*.00009))%math.tau
+        x,y,scale=self.origin
+        left,top=round(17*scale),round(244*scale)
+        n=math.ceil(32*scale)
+        img=cairo.ImageSurface(cairo.FORMAT_ARGB32,n,n)
+        c=cairo.Context(img)
+        c.set_source_rgba(9/255,11/255,20/255,OPTIONS['opacity']/100);c.paint()
+        c.translate(-left,-top);c.scale(scale,scale);rotor(c,self.angle)
+        img.flush()
+        self.win.put_image(self.gc,x+left,y+top,n,n,X.ZPixmap,32,0,bytes(img.get_data()))
+        self.d.flush()
     def paint(self,v,history):
         if self.last is None:
             self.win.set_wm_name('Sensorverlauf OSD');self.win.map();self.last=True
 
         base=min(3,self.h/1080);scale=OPTIONS['size']/100*base
-        img=panel(v,history,scale);w,h=img.get_width(),img.get_height()
+        img=panel(v,history,scale,self.angle);w,h=img.get_width(),img.get_height()
         x=self.w-w-round(18*base);y=round(18*base)
+        self.origin=(x,y,scale)
         for i in range(0,h,48):
             self.win.put_image(self.gc,x,y+i,w,min(48,h-i),X.ZPixmap,32,0,bytes(img.get_data()[i*w*4:(i+48)*w*4]))
         self.d.sync()
@@ -89,24 +112,39 @@ class Sensors:
         return dict(cpu=read(self.cpu,1000),cpuw=watts,gpu=read(self.g/'temp1_input',1000),hot=read(self.g/'temp2_input',1000),mem=read(self.g/'temp3_input',1000),gpuw=read(self.g/'power1_average',1e6),fan=read(self.g/'fan1_input'))
 class Frames:
     def __init__(self,path):
-        self.path=path;self.fd=None;self.tail=b'';self.last=0;self.val=None;self.history=deque(maxlen=30)
+        self.path=path;self.fd=None;self.history=deque(maxlen=30)
+        self.close()
     def close(self):
-        if self.fd!=None:os.close(self.fd);self.fd=None
+        if self.fd is not None:os.close(self.fd)
+        self.fd=None;self.tail=b'';self.val=None;self.last=0;self.history.clear()
     def get(self):
+        now=time.monotonic()
         try:
+            info=self.path.stat()
+            if not stat.S_ISFIFO(info.st_mode):
+                self.close();return None
+            if self.fd is not None and not os.path.samestat(info,os.fstat(self.fd)):
+                self.close()
             if self.fd is None:
-                if not stat.S_ISFIFO(self.path.stat().st_mode):return None
-                self.fd=os.open(self.path,os.O_NONBLOCK|os.O_RDONLY)
-            while True:
+                self.fd=os.open(self.path,os.O_NONBLOCK|os.O_RDONLY|os.O_NOFOLLOW)
+            for _ in range(16):
                 buf=os.read(self.fd,8192)
-                if not buf:break
+                if not buf:
+                    # Leave the FIFO open so a waiting Gamescope writer can connect.
+                    self.val=None;self.tail=b"";self.history.clear();return None
                 *lines,self.tail=(self.tail+buf).split(b'\n')
+                self.tail=self.tail[-256:]
                 for line in lines:
-                    if re.fullmatch(rb'fps=\d+(?:\.\d+)?',line):
-                        self.val=float(line[4:]);self.last=time.monotonic();self.history.append(self.val)
+                    match=re.fullmatch(rb'fps=([0-9]{1,5}(?:[.,][0-9]+)?)',line.strip())
+                    if match:
+                        fps=float(match[1].replace(b',',b'.'))
+                        if fps<=0:continue
+                        self.val=fps;self.last=now;self.history.append(fps)
         except BlockingIOError:pass
         except OSError:self.close()
-        if time.monotonic()-self.last>3:self.history.clear();return None
+        # Gamescope samples every 300 frames. Allow a slower next interval.
+        if self.val is not None and now-self.last>min(35,max(12,600/self.val+2)):
+            self.history.clear();self.val=None
         return self.val
 class Combo:
     def __init__(self):self.down=set();self.lock=False
@@ -118,16 +156,32 @@ class Combo:
         if len(self.down)==2 and not self.lock:self.lock=True;return True
         return False
 
-def openpad(path):
+class Shortcut:
+    def __init__(self,code):self.code=code
+    def press(self,code,value):return code==self.code and value==1
+
+def keyboards(code):
+    if not code:return
+    for p in Path('/sys/class/input').glob('event*/device/capabilities/key'):
+        try:
+            bits=int(''.join(p.read_text().split()),16)
+            if all(bits & (1<<k) for k in (E.KEY_A,E.KEY_SPACE,E.KEY_ENTER,code)):
+                yield '/dev/input/'+p.parents[2].name
+        except (OSError,ValueError):pass
+
+def openpad(path,code=None):
     # Per-descriptor input filters leave Steam and the game unaffected.
     import fcntl,ctypes
     d=evdev.InputDevice(path)
     try:
-        for kind,bits in [(0,1<<E.EV_KEY),(E.EV_KEY,(1<<E.BTN_THUMBL)|(1<<E.BTN_THUMBR))]:
+        for kind,bits in [(0,1<<E.EV_KEY),(E.EV_KEY,1<<code if code else (1<<E.BTN_THUMBL)|(1<<E.BTN_THUMBR))]:
             mask=ctypes.create_string_buffer(bits.to_bytes(96,'little'))
             import struct
             fcntl.ioctl(d.fd,0x40104593,struct.pack('IIQ',kind,96,ctypes.addressof(mask)))
-    except OSError:pass
+    except OSError:
+        if code:
+            d.close()
+            raise
     return d
 
 def devices():
@@ -137,7 +191,7 @@ def devices():
             yield '/dev/input/'+path.parents[1].name
         except OSError:pass
 OPTIONS=backend.settings()
-LIMITS={k:OPTIONS[k] for k in ('cpu','hot')}
+LIMITS={k:OPTIONS[k] for k in ('cpu','hot','mem')}
 class Alerts:
     def __init__(self):
         self.above=set()
@@ -147,7 +201,7 @@ class Alerts:
             self.above.clear();self.until=0;return
         for key,limit in LIMITS.items():
             value=v.get(key)
-            if value is None:continue
+            if not limit or value is None:self.above.discard(key);continue
             if value<=limit:self.above.discard(key)
             elif key not in self.above:
                 self.above.add(key)
@@ -156,8 +210,9 @@ class Alerts:
 def main():
     alerts=Alerts();sensors=Sensors()
     disabled=Path.home()/'.local/share/sensorverlauf/hotspot-aus'
-    pads={};nextscan=0;visible=False;window=None;tick=0
+    last_key=-1; pads={};nextscan=0;visible=False;window=None;tick=0
     pipe=Path(os.environ['XDG_RUNTIME_DIR'])/'gamescope-stats/stats.pipe'
+    frames=Frames(pipe);v={}
     while True:
         now=time.monotonic()
         if now>=nextscan:
@@ -165,12 +220,22 @@ def main():
                 if path not in pads:
                     try:pads[path]=(openpad(path),Combo())
                     except OSError:continue
+            key=backend.keys[OPTIONS['keyboard']]
+            code=getattr(E,'KEY_'+key,None) if key else None
+            for path in keyboards(code):
+                if path not in pads:
+                    try:pads[path]=(openpad(path,code),Shortcut(code))
+                    except OSError:continue
             nextscan=now+3
-        ready=select.select([d for d,_ in pads.values()],[],[],max(0,min(.2,tick-now,alerts.until-now if alerts.until>now else .2)))[0]
+        delay=max(0,window.next_spin-now) if window and (v.get("fan") or 0)>0 else .2
+        ready=select.select([d for d,_ in pads.values()],[],[],max(0,min(.2,delay,tick-now,alerts.until-now if alerts.until>now else .2)))[0]
         for dev in ready:
             try:
                 for event in dev.read():
                     if event.type==E.EV_KEY and pads[dev.path][1].press(event.code,event.value):
+                        if isinstance(pads[dev.path][1],Shortcut):
+                            if now-last_key<.12:continue
+                            last_key=now
                         visible=not visible;tick=0
             except OSError:
                 pads.pop(dev.path,None);dev.close();visible=False
@@ -182,19 +247,26 @@ def main():
             changed=backend.settings()
             if changed!=OPTIONS:
                 if window:
-                    frames.close();window.close();window=None
+                    window.close();window=None
+                if changed['keyboard']!=OPTIONS['keyboard']:
+                    for path,(dev,control) in list(pads.items()):
+                        if isinstance(control,Shortcut):
+                            dev.close();del pads[path]
+                    nextscan=0
                 OPTIONS.update(changed)
                 LIMITS.update({k:OPTIONS[k] for k in LIMITS})
-            v=sensors.sample() if visible or window else dict(cpu=read(sensors.cpu,1000),hot=read(sensors.g/'temp2_input',1000))
+            v=sensors.sample() if visible or window else dict(cpu=read(sensors.cpu,1000),hot=read(sensors.g/'temp2_input',1000),mem=read(sensors.g/'temp3_input',1000))
+            fps=frames.get()
             alerts.update(now,v,not disabled.exists())
         show=visible or now<alerts.until
         if not show and window:
-            frames.close();window.close();window=None
+            window.close();window=None
         if show and refresh:
             if window is None:
                 screen=find_screen()
                 if not screen:continue
-                window=Window(screen);frames=Frames(pipe)
+                window=Window(screen)
                 if 'gpu' not in v:v=sensors.sample()
-            v['fps']=frames.get();window.paint(v,frames.history)
+            v['fps']=fps;window.paint(v,frames.history)
+        if window:window.spin(v.get('fan'),now)
 if __name__=='__main__':main()

@@ -1,6 +1,6 @@
 # Security policy
 
-[Report a vulnerability privately on GitHub](https://github.com/heedware/Bazzite-Gaming-Control-Center/security/advisories/new)
+[Report a vulnerability privately on GitHub](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/security/advisories/new)
 
 Please use this channel for suspected vulnerabilities, including unsafe update behavior, unintended GPU setting changes or exposure of private logs. Keep details out of public issues and pull requests.
 
@@ -10,7 +10,7 @@ Security fixes target the latest stable release. Older versions have no separate
 
 # Sicherheit
 
-[Sicherheitslücke vertraulich auf GitHub melden](https://github.com/heedware/Bazzite-Gaming-Control-Center/security/advisories/new)
+[Sicherheitslücke vertraulich auf GitHub melden](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/security/advisories/new)
 
 Nutze diesen Weg bei Verdacht auf Sicherheitslücken, etwa bei unsicheren Updates, unbeabsichtigten Änderungen an GPU-Einstellungen oder der Offenlegung privater Protokolle. Halte Details aus öffentlichen Issues und Pull Requests heraus.
 

@@ -10,7 +10,7 @@ Installiere Bazzite, starte Steam einmal und melde dich an. LACT mit laufendem D
 
 ## 2 · Prüfen und installieren
 
-Lade im [GitHub-Release](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.2) das Archiv **Bazzite-Gaming-Control-Center-v1.1.2.zip** und **SHA256SUMS** in denselben Ordner. Dort kannst du die Datei mit `sha256sum -c SHA256SUMS` prüfen. Entpacke sie und öffne den Ordner mit der Datei VERSION in Konsole.
+Lade im [GitHub-Release](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/tag/v1.2.0) das Archiv **Couch-Sensors-for-Bazzite-Gamescope-v1.2.0.zip** und **SHA256SUMS** in denselben Ordner. Dort kannst du die Datei mit `sha256sum -c SHA256SUMS` prüfen. Entpacke sie und öffne den Ordner mit der Datei VERSION in Konsole.
 
 ```bash
 bash check.sh
@@ -55,3 +55,7 @@ Für eine durch diese Skripte verwaltete Installation im neuen Versionsordner `b
 `bash uninstall.sh` deaktiviert die verwalteten Dienste und entfernt die verwalteten App-Dateien. Eigene Messdaten und Einstellungen bleiben liegen. Entferne die Steam-Verknüpfungen in Steam über Verwalten. Eine separat angelegte Journalregel bleibt bestehen.
 
 Ab v1.1.0 kannst du im Gaming Mode unter **System** die Update-Zeile auswählen. Mit Kreuz prüfst du GitHub und nach Prüfung der Version bestätigst du mit Kreuz. Die App prüft die SHA-256-Prüfsumme von GitHub und setzt unveränderte verwaltete Dateien voraus. Bei geänderter Dateiliste nutze das manuelle Update oben. Starte den Rechner danach neu.
+
+## Umstieg von 1.1.x
+
+Die GitHub-Adresse hat sich geändert. Der alte Updater prüft den bisherigen Projektnamen. Lade daher einmalig das [neue Release](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/latest) herunter und prüfe das ZIP wie in Abschnitt 2. Schließe die App und sichere deine Daten. Öffne im Desktop-Modus den entpackten Ordner und starte bei einer verwalteten Installation `bash update.sh`. Starte den Rechner neu. Die bisherigen Datenpfade bleiben erhalten. Ab 1.2.0 prüft die App die neue Adresse.

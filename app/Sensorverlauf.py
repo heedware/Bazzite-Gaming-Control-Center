@@ -1,4 +1,5 @@
 import language
+from automatik import game_files
 from language import tr
 import gi,sys,os,csv,subprocess,datetime,math
 from pathlib import Path
@@ -112,7 +113,7 @@ class View:
   self.active=r.stdout.strip() in ('active','activating','deactivating')
   self.run.set_label(tr('Stop recording','Manuell stoppen') if self.active else tr('Start recording','Manuell starten'))
   self.status.set_text(tr('Recording manually','Manuelle Aufnahme läuft') if self.active else (tr('Service status unknown','Dienststatus unbekannt') if r.stderr else tr('Manual recording idle','Keine manuelle Aufnahme')))
-  files=sorted(history.glob('*.csv'),reverse=True)[:10]+sorted(root.glob('Sensoren-*.csv'),reverse=True)
+  files=game_files(history)[::-1][:10]+sorted(root.glob('Sensoren-*.csv'),reverse=True)
   if files!=self.paths:
    self.paths=files;self.file.remove_all()
    for path in files:

@@ -1,10 +1,23 @@
-![Bazzite Gaming Control Center with an example of its compact performance overlay](docs/img/en/banner.png)
+![Couch Sensors for Bazzite / Gamescope with an example of its compact performance overlay](docs/img/en/banner.png)
 
-**English** · [Deutsch](README.de.md)　|　[Download v1.1.2](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.2)　|　[Installation](docs/INSTALL.en.md)　|　[Compatibility](docs/COMPATIBILITY.md)　|　[MIT](LICENSE)
+**English** · [Deutsch](README.de.md)　|　[Download v1.2.0](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/tag/v1.2.0)　|　[Installation](docs/INSTALL.en.md)　|　[Compatibility](docs/COMPATIBILITY.md)　|　[MIT](LICENSE)
 
-# Bazzite Gaming Control Center
+# Couch Sensors for Bazzite / Gamescope
 
-**Keep the game in view. Let the overlay come to you.**
+**An independent community project by heedware.** Unaffiliated with Bazzite, Gamescope and GitHub.
+
+[Overlay settings in 4K](#overlay-settings) · [Upgrading from 1.1.x](docs/INSTALL.en.md#upgrading-from-11x)
+
+## Keep the game in view from the couch
+
+Wondering how hot your GPU gets an hour into a game? Leave the screen clear. **Couch Sensors appears for five seconds when a temperature crosses your limit.** Press **L3 + R3** whenever you want a closer look.
+
+| What you want to know | How Couch Sensors helps |
+|---|---|
+| Why did the PC get louder? | Check GPU power, temperature and fan RPM side by side. The fan icon spins when the sensor reports movement and stops at zero RPM. |
+| Was that temperature spike brief? | Review the graph, average and peak for your last ten detected game sessions. Launching the viewer itself leaves those slots for your games. |
+| Did a different power limit help? | Replay the same scene. Check FPS and watts as you play, then compare the temperature curves afterwards. |
+| Is the overlay covering part of the game? | Adjust size and opacity with the controller. A preview lets you check legibility from your seat without leaving Gaming Mode. |
 
 I play Bazzite on a TV with a DualSense. The built-in MangoHud presets didn't quite fit the way I play. I wanted a smaller panel, fewer numbers and the freedom to decide **when** it appears, all from the couch. So I built an independent overlay that I can configure **inside Gamescope with a controller**.
 
@@ -20,6 +33,7 @@ Imagine the CPU reaches **82 °C** during a fight. The panel appears in the uppe
 |---|---|
 | CPU rises above **80 °C** | Highlight the CPU temperature |
 | GPU hotspot rises above **90 °C** | Highlight the hotspot temperature |
+| VRAM rises above your chosen limit | Optional. Highlight the memory temperature. |
 | Both exceed their limits | Highlight both readings in the same panel |
 | Another threshold is crossed during an alert | Restart the five-second timer |
 | A reading stays above its limit | No repeated pop-ups until it drops to the limit or below and rises again |
@@ -32,9 +46,15 @@ Imagine the CPU reaches **82 °C** during a fight. The panel appears in the uppe
 
 [View full 4K screenshot](docs/img/en/overlay-settings-4k.png)
 
+**Watch GPU memory temperature.** Select “VRAM above” and press ✕ to start at 90 °C. Adjust in 1 °C steps from 60 to 110 °C or press ✕ again to turn it off. Automatic alerts must be enabled.
+
+**Check on demand.** Press L3 and R3 together or choose a single key under “Keyboard shortcut”. F8 is an example in the screenshot. The game also receives that key. The VRAM alert and keyboard shortcut are off by default.
+
 Use the D-pad to adjust **size, opacity, CPU threshold, GPU hotspot threshold and alert duration**. The preview uses sample values so you can see the warning colors without heating up your hardware. Changes are saved locally.
 
 The panel shows FPS with a short trend line, CPU and GPU temperatures and watts, GPU hotspot, VRAM temperature and GPU fan speed. A dash means the reading is unavailable. CPU watts are estimated from package energy. FPS comes from Gamescope and may differ from an in-game counter.
+
+Gamescope reports FPS at intervals. The overlay holds the last sample across short gaps and shows a dash before the first sample or after a prolonged interruption.
 
 ## After a session
 
@@ -65,7 +85,7 @@ All screenshots use sample data. Select an image to enlarge it.
 
 Designed around **Bazzite KDE, native Steam, Gamescope, a single AMD Radeon GPU, Ryzen and a USB DualSense**. Check the [hardware and software matrix](docs/COMPATIBILITY.md) before installing. This is an independent community project.
 
-1. Download the [release ZIP](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/download/v1.1.2/Bazzite-Gaming-Control-Center-v1.1.2.zip) and [checksum](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/download/v1.1.2/SHA256SUMS). Verify and extract the ZIP using the [setup guide](docs/INSTALL.en.md).
+1. Download the [release ZIP](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/download/v1.2.0/Couch-Sensors-for-Bazzite-Gamescope-v1.2.0.zip) and [checksum](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/download/v1.2.0/SHA256SUMS). Verify and extract the ZIP using the [setup guide](docs/INSTALL.en.md).
 2. Start Steam in desktop mode. Open a terminal in the extracted folder and run the commands below as your regular user.
 3. Return to Gaming Mode and launch **Sensor History** from your Steam library. The monitoring services start independently.
 
@@ -87,6 +107,6 @@ Readings and crash reports stay local. The updater contacts GitHub only when req
 
 [Contributing](CONTRIBUTING.md) · [Report a vulnerability privately](SECURITY.md)
 
-[Restore, update or uninstall](docs/INSTALL.en.md) · [Test coverage](docs/TESTS.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/heedware/Bazzite-Gaming-Control-Center/issues)
+[Restore, update or uninstall](docs/INSTALL.en.md) · [Test coverage](docs/TESTS.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/issues)
 
 Released under the [MIT License](LICENSE). Third-party software, game names and trademarks belong to their respective owners. No affiliation with Bazzite, Valve, MangoHud, LACT, Sony or OpenAI is implied.

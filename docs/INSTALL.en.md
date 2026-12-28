@@ -10,7 +10,7 @@ Start Steam and sign in once. GPU control needs a running LACT daemon. The integ
 
 ## 2 · Verify and install
 
-Download **Bazzite-Gaming-Control-Center-v1.1.2.zip** and **SHA256SUMS** into the same folder from the [GitHub release](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.2). Run `sha256sum -c SHA256SUMS` there. Extract the archive and open a terminal in the folder containing VERSION.
+Download **Couch-Sensors-for-Bazzite-Gamescope-v1.2.0.zip** and **SHA256SUMS** into the same folder from the [GitHub release](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/tag/v1.2.0). Run `sha256sum -c SHA256SUMS` there. Extract the archive and open a terminal in the folder containing VERSION.
 
 ```bash
 bash check.sh
@@ -55,3 +55,7 @@ For a managed installation, run `bash update.sh` in the new release directory. Y
 `bash uninstall.sh` disables the managed services and removes their application files. Recordings and personal preferences stay on disk. Remove the shortcuts through Steam's Manage menu. Separately installed journal overrides remain in place.
 
 From v1.1.0, open **System** in Gaming Mode and select the update row. Press Cross to check GitHub, review the version and confirm with Cross. The updater verifies the GitHub SHA-256 digest and requires unchanged managed files. For changes to the file list use the manual update above. Restart the computer after updating.
+
+## Upgrading from 1.1.x
+
+The repository moved. The old updater checks the previous project name. Download the [new release](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/latest) once and verify the ZIP as described in section 2. Close the app and back up your data. In Desktop Mode, open the extracted directory and run `bash update.sh` for a managed installation. Restart the computer. Existing data paths stay in place. From 1.2.0 the app checks the new address.
