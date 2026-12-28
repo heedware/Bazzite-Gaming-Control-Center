@@ -1,3 +1,5 @@
+import language
+from language import tr
 """Small Gamescope dashboard, independent of the desktop and Steam overlay."""
 import math, os, time, select, stat, re
 from collections import deque
@@ -22,7 +24,7 @@ def panel(values,history,scale=1):
     def value(key,suffix):
         v=values.get(key)
         if v is None:return '–'
-        if key in ('cpu','hot') and v>LIMITS[key]:return str(math.ceil(v*10)/10).removesuffix('.0').replace('.',',')+suffix
+        if key in ('cpu','hot') and v>LIMITS[key]:return str(math.ceil(v*10)/10).removesuffix('.0').replace('.',tr('.',','))+suffix
         return str(round(v))+suffix
     c.new_path()
     for i,(x,y) in enumerate([(301,19),(301,269),(19,269),(19,19)]):
@@ -56,7 +58,7 @@ def panel(values,history,scale=1):
     for i in range(5):
         c.rotate(math.pi*2/5);c.new_path();c.move_to(1,-3);c.curve_to(10,-11,2,-17,-3,-9);c.line_to(-1,-3);c.fill()
     c.arc(0,0,2,0,6.284);c.fill();c.restore()
-    txt(55,267,'GPU-Lüfter',17,muted);txt(299,267,value('fan',' U/min'),19,white,True)
+    txt(55,267,tr('GPU fan','GPU-Lüfter'),17,muted);txt(299,267,value('fan',tr(' RPM',' U/min')),19,white,True)
     surface.flush();return surface
 
 class Window(Overlay):
@@ -176,6 +178,7 @@ def main():
         refresh=now>=tick
         if refresh:
             tick=now+1
+            language.refresh()
             changed=backend.settings()
             if changed!=OPTIONS:
                 if window:

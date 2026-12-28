@@ -1,6 +1,6 @@
 # Wiederherstellung auf Bazzite
 
-[Projektübersicht](../README.md) · [English](INSTALL.en.md)
+[Projektübersicht](../README.de.md) · [English](INSTALL.en.md)
 
 ## 1 · Vorbereiten
 
@@ -10,7 +10,7 @@ Installiere Bazzite, starte Steam einmal und melde dich an. LACT mit laufendem D
 
 ## 2 · Prüfen und installieren
 
-Lade im privaten GitHub-Release das Archiv **Bazzite-Gaming-Control-Center-v1.0.0.zip** und **SHA256SUMS** in denselben Ordner. Dort kannst du die Datei mit `sha256sum -c SHA256SUMS` prüfen. Entpacke sie und öffne den Ordner mit der Datei VERSION in Konsole.
+Lade im [GitHub-Release](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.0) das Archiv **Bazzite-Gaming-Control-Center-v1.1.0.zip** und **SHA256SUMS** in denselben Ordner. Dort kannst du die Datei mit `sha256sum -c SHA256SUMS` prüfen. Entpacke sie und öffne den Ordner mit der Datei VERSION in Konsole.
 
 ```bash
 bash check.sh
@@ -53,3 +53,5 @@ Kopiere diese Daten nach der Installation vor der ersten Spielrunde zurück. LAC
 Für eine durch diese Skripte verwaltete Installation im neuen Versionsordner `bash update.sh` starten. Ein älterer Release kann auf demselben Weg eingespielt werden, sofern die Datenformate kompatibel sind. Schließe vorher die App und sichere deine Daten. Alle Dienste und Dateien der Installation sind in `~/.local/share/bazzite-gaming-control-center/manifest.json` erfasst.
 
 `bash uninstall.sh` deaktiviert die verwalteten Dienste und entfernt die verwalteten App-Dateien. Eigene Messdaten und Einstellungen bleiben liegen. Entferne die Steam-Verknüpfungen in Steam über Verwalten. Eine separat angelegte Journalregel bleibt bestehen.
+
+Ab v1.1.0 kannst du im Gaming Mode unter **System** die Update-Zeile auswählen. Mit Kreuz prüfst du GitHub und nach Prüfung der Version bestätigst du mit Kreuz. Die App prüft die SHA-256-Prüfsumme von GitHub und setzt unveränderte verwaltete Dateien voraus. Bei geänderter Dateiliste nutze das manuelle Update oben. Starte den Rechner danach neu.

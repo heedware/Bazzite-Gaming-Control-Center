@@ -1,42 +1,71 @@
-![Bazzite Gaming Control Center mit dem kompakten Leistungsfenster](docs/img/banner.png)
+![Bazzite Gaming Control Center with an example of its compact performance overlay](docs/img/en/banner.png)
 
-**Deutsch** · [English](README.en.md)　|　[Installation und Rückbau](docs/INSTALL.de.md)　|　[Release v1.0.0](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.0.0)
+**English** · [Deutsch](README.de.md)　|　[Download v1.1.0](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.0)　|　[Installation](docs/INSTALL.en.md)　|　[Compatibility](docs/COMPATIBILITY.md)　|　[MIT](LICENSE)
 
 # Bazzite Gaming Control Center
 
-**Wie heiß wurde die GPU gestern beim Spielen?** Öffne *Sensorverlauf* in der Steam-Bibliothek, wähle das Spiel und drücke Kreuz. Die Kurven zeigen dir, wann die Temperaturen gestiegen sind und ob der Hotspot nur kurz oder über mehrere Minuten warm blieb.
+**Keep the game in view. Let the overlay come to you.**
 
-Die App ist für einen Bazzite-PC am Fernseher entwickelt. Mit dem DualSense erreichst du alle vier Bereiche direkt in Gamescope. Im KDE-Desktop kannst du dieselben Aufzeichnungen mit der Maus untersuchen.
+I play Bazzite on a TV with a DualSense. The built-in MangoHud presets didn't quite fit the way I play. I wanted a smaller panel, fewer numbers and the freedom to decide **when** it appears, all from the couch. So I built an independent overlay that I can configure **inside Gamescope with a controller**.
 
-## Vier Ansichten für den Fernseher
+MangoHud itself offers many settings. This project is an alternative for anyone who finds the presets available through Gaming Mode too rigid. You can leave the built-in overlay off. The app reads Linux sensors and Gamescope's own frame statistics.
 
-| **01　Sensorverlauf** | **02　Grafikkarte** |
+## Automatic alerts, even with the overlay hidden
+
+![Example of a five-second alert with the CPU and GPU hotspot readings in orange](docs/img/en/alerts.png)
+
+Imagine the CPU reaches **82 °C** during a fight. The panel appears in the upper-right corner, highlights the CPU reading in orange and disappears after five seconds. You can keep playing.
+
+| Trigger | Default behavior |
 |---|---|
-| [![Temperaturkurven mit vier Sensoren](docs/img/history.png)](docs/img/history.png) | [![Spannung und Powerlimit mit LACT](docs/img/gpu.png)](docs/img/gpu.png) |
-| Die letzten zehn Steam-Spielstarts mit GPU, Hotspot, Grafikspeicher und CPU. Links und rechts blenden einzelne Kurven ein. | Spannungsoffset und Powerlimit in 5-mV- und 5-W-Schritten vorbereiten. LACT übernimmt den befristeten Test. |
-| **03　OSD-Einstellungen** | **04　Absturzberichte** |
-| [![Vorschau der Warnfarben](docs/img/osd.png)](docs/img/osd.png) | [![Liste der Unreal-Berichte](docs/img/reports.png)](docs/img/reports.png) |
-| Größe, Deckkraft, Warnschwellen und Dauer mit Vorschau einstellen. Deine Auswahl bleibt lokal erhalten. | Berichte für *Cronos: The New Dawn* und *SILENT HILL: Townfall* prüfen. Die Anzeige unterscheidet Abstürze beim Beenden von anderen Abstürzen. |
+| CPU rises above **80 °C** | Highlight the CPU temperature |
+| GPU hotspot rises above **90 °C** | Highlight the hotspot temperature |
+| Both exceed their limits | Highlight both readings in the same panel |
+| Another threshold is crossed during an alert | Restart the five-second timer |
+| A reading stays above its limit | No repeated pop-ups until it drops to the limit or below and rises again |
 
-*Die Bilder zeigen die Oberfläche mit Beispieldaten. Anklicken öffnet die große Ansicht.*
+**Triangle** in Sensor History toggles automatic alerts. Set your own thresholds and duration in **Overlay settings**. A panel you opened with **L3 + R3** stays open until you close it. Alerts are visual cues, not thermal protection.
 
-## Während des Spiels
+## Adjust the overlay without leaving Gaming Mode
 
-**L3 + R3** blendet das eigene OSD oben rechts ein oder aus. Du siehst FPS samt Verlauf, CPU- und GPU-Leistung, Temperaturen und GPU-Lüfterdrehzahl. Die normale Belegung beider Sticks bleibt aktiv.
+[![Overlay settings with a live layout preview and sample readings](docs/img/en/osd.png)](docs/img/en/osd.png)
 
-Wenn die CPU **80 °C** oder der GPU-Hotspot **90 °C** überschreitet, erscheint das OSD standardmäßig fünf Sekunden lang. Orange kennzeichnet den betroffenen Wert. Das sind einstellbare Hinweise, keine Abschaltgrenzen. Fehlende Messwerte erscheinen als Strich.
+Use the D-pad to adjust **size, opacity, CPU threshold, GPU hotspot threshold and alert duration**. The preview uses sample values so you can see the warning colors without heating up your hardware. Changes are saved locally.
 
-| DualSense | Aktion in Sensorverlauf |
+The panel shows FPS with a short trend line, CPU and GPU temperatures and watts, GPU hotspot, VRAM temperature and GPU fan speed. A dash means the reading is unavailable. CPU watts are estimated from package energy. FPS comes from Gamescope and may differ from an in-game counter.
+
+## After a session
+
+| Sensor history | Graphics card |
 |---|---|
-| L1 / R1 | Menü wechseln |
-| Steuerkreuz | Auswählen, Werte ändern oder Berichte lesen |
-| Kreuz / Kreis | Öffnen oder bestätigen / zurück oder verwerfen |
-| Dreieck | Temperaturwarnungen umschalten |
-| Viereck | Je nach Menü Werkswerte vormerken, OSD zurücksetzen oder Spielenden anzeigen |
+| [![Sensor History showing four temperature curves](docs/img/en/history.png)](docs/img/en/history.png) | [![LACT voltage and power settings](docs/img/en/gpu.png)](docs/img/en/gpu.png) |
+| Sample every three seconds during detected Steam sessions. Browse the latest ten sessions, isolate a curve and compare averages and peaks. The KDE desktop viewer also offers CSV access and manual recordings. | Stage voltage offset and power limit edits in 5 mV and 5 W steps. Review both values, start a timed LACT trial and confirm or revert. Square stages defaults for those two fields. |
+| **Crash reports** | **System and updates** |
+| [![Unreal reports grouped by game and exit phase](docs/img/en/reports.png)](docs/img/en/reports.png) | [![Language selection and optional GitHub release check](docs/img/en/system.png)](docs/img/en/system.png) |
+| Inspect local Unreal reports for *Cronos: The New Dawn* and *SILENT HILL: Townfall*. See if exit was requested, browse call stacks and compare selected journal messages with ordinary Steam exits. | Choose Automatic, English or Deutsch. Check for stable GitHub releases on demand, review the offered version and explicitly confirm installation. |
 
-## Nach einer Neuinstallation
+All screenshots use sample data. Select an image to enlarge it.
 
-Lade das Paket aus dem [privaten Release](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.0.0) und entpacke es. Öffne im entpackten Ordner die Konsole. Starte Steam und melde dich an.
+> **GPU tuning is optional.** An unstable setting can crash your game or computer. Save your work first. The timer only restores unconfirmed settings while LACT and the system remain responsive.
+
+## DualSense controls
+
+| Input | Action |
+|---|---|
+| L3 + R3 together | Toggle the overlay while playing. Games still receive both clicks. |
+| L1 / R1 | Switch between the five tabs |
+| D-pad | Select a session, isolate a curve, adjust values or scroll |
+| Cross / Circle | Open or confirm / go back or cancel |
+| Triangle | Toggle automatic alerts |
+| Square | Stage stock GPU values, reset overlay settings or compare process exits, depending on the tab |
+
+## Install
+
+Designed around **Bazzite KDE, native Steam, Gamescope, a single AMD Radeon GPU, Ryzen and a USB DualSense**. Check the [hardware and software matrix](docs/COMPATIBILITY.md) before installing. This is an independent community project.
+
+1. Download the [release ZIP](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/download/v1.1.0/Bazzite-Gaming-Control-Center-v1.1.0.zip) and [checksum](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/download/v1.1.0/SHA256SUMS). Verify and extract the ZIP using the [setup guide](docs/INSTALL.en.md).
+2. Start Steam in desktop mode. Open a terminal in the extracted folder and run the commands below as your regular user.
+3. Return to Gaming Mode and launch **Sensor History** from your Steam library. The monitoring services start independently.
 
 ```bash
 bash check.sh
@@ -44,18 +73,16 @@ bash install.sh
 bash steam.sh
 ```
 
-Danach erneut in den Gaming-Modus wechseln. Lies vorab die [Voraussetzungen und Wiederherstellung](docs/INSTALL.de.md). Für den optionalen ChatGPT-Starter verwende beim ersten Installieren `bash install.sh --chatgpt` anstelle des zweiten Befehls.
+## Optional ChatGPT launcher
 
-> Die Installation verändert keine GPU-Werte. Beim Abstimmen der Karte können instabile Einstellungen zu Abstürzen führen. Speichere offene Arbeit vor dem Test. Der Countdown schützt nur, solange LACT und der Rechner weiterlaufen.
+![DualSense controls for dictation, sending, clicking and scrolling](docs/img/en/controller.png)
 
-## Optional · ChatGPT mit dem DualSense
+Use `bash install.sh --chatgpt` in place of the second command if you have the separate ChatGPT desktop app. Triangle toggles dictation, Square sends Enter and R1 shows the guide. Check the focused field before pressing Square. The left stick moves the pointer, Cross clicks and the right stick scrolls.
 
-![Tastenhilfe für den ChatGPT-Starter](docs/img/controller.png)
+## Privacy and maintenance
 
-Der Starter nutzt eine lokal installierte ChatGPT-App. Dreieck schaltet die Diktierfunktion um. Prüfe den Text, bevor du mit Viereck Enter auslöst. R1 zeigt die Bedienhilfe. Die Anmeldung und die Mikrofonfreigabe erfolgen in deiner eigenen Sitzung.
+Readings and crash reports stay local. The updater contacts GitHub only when requested. The optional ChatGPT app uses its own account and network connection. Never attach unreviewed logs to public issues.
 
-## Was diese Sicherung enthält
+[Restore, update or uninstall](docs/INSTALL.en.md) · [Test coverage](docs/TESTS.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/heedware/Bazzite-Gaming-Control-Center/issues)
 
-Der Quellcode, die Dienste, Bibliotheksgrafiken, Installationsskripte und Anleitungen gehören zu dieser Version. Kontodaten, Temperaturdateien, echte Absturzberichte, die persönliche LACT-Konfiguration und Unterhaltungen bleiben außerhalb des Projekts. [Persönliche Daten separat sichern](docs/INSTALL.de.md#eigene-daten).
-
-[Versionshistorie](CHANGELOG.md) · [Testumfang](docs/TESTS.md) · [English guide](docs/INSTALL.en.md)
+Released under the [MIT License](LICENSE). Third-party software, game names and trademarks belong to their respective owners. No affiliation with Bazzite, Valve, MangoHud, LACT, Sony or OpenAI is implied.

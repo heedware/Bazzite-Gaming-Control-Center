@@ -45,7 +45,7 @@ def main():
         for p in (src/folder).iterdir():
             if p.is_file() and p.suffix in ('','.py','.service','.png','.svg'):files[target/p.name]=p.read_bytes()
     def entry(target,name,exe,icon,category):
-        files[target]=('[Desktop Entry]\nType=Application\nName='+name+'\nExec='+exe+'\nIcon='+str(icon)+'\nTerminal=false\nCategories='+category+';\n').encode()
+        files[target]=('[Desktop Entry]\nType=Application\nName='+('Sensor History\nName[de]=Sensorverlauf' if name=='Sensorverlauf' else name)+'\nExec='+exe+'\nIcon='+str(icon)+'\nTerminal=false\nCategories='+category+';\n').encode()
     entry(share/'applications/Sensorverlauf.desktop','Sensorverlauf',f'/usr/bin/python3 "{app}/Sensorverlauf.py"',app/'Sensorverlauf.svg','System')
     entry(app/'Sensorverlauf.desktop','Sensorverlauf',f'"{app}/spiel"',app/'icon.png','Game')
     if include:entry(chat/'ChatGPT.desktop','ChatGPT',f'"{chat}/start"','/usr/lib/chatgpt/resources/icon-chatgpt.png','Utility')

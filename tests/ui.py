@@ -13,9 +13,10 @@ with tempfile.TemporaryDirectory() as d:
     b.config=lambda:({'name':'Demo'}, {})
     def forbidden(*args):raise AssertionError('No LACT writes in UI test')
     b.request=forbidden
-    for i in range(4):
+    for i in range(5):
         assert g['tab']==i
         g['change'](i);g['draw']()
+        if i==4:assert g['update'].state=='idle'
         if i==1:
             assert g['gpu_ready']
             g['action']('left');g['action']('open');g['action']('back')

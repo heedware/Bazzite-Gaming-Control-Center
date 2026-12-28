@@ -1,5 +1,11 @@
 # Versionen · Releases
 
+## 1.1.0
+
+English default documentation, bilingual UI and galleries, opt-in updates under System, compatibility guide and MIT license.
+
+Englische Standarddokumentation, zweisprachige Oberfläche und Bilder, optionale Updates unter System, Kompatibilitätsübersicht und MIT-Lizenz.
+
 ## [1.0.0](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.0.0)
 
 **Erste private Ausgabe · First private release**

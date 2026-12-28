@@ -1,3 +1,5 @@
+import language
+from language import tr
 """Shared preferences and LACT 0.10.2 local socket client."""
 import json, os, re, socket, time
 from pathlib import Path
@@ -44,20 +46,20 @@ def request(cmd,args=None):
         s.sendall(json.dumps(msg).encode()+b'\n')
         with s.makefile('rb') as f:reply=json.loads(f.readline(1048576))
     if reply.get('status')!='ok':
-        raise RuntimeError('LACT meldet einen Fehler. '+str(reply.get('data',''))[:100])
+        raise RuntimeError(tr('LACT error. ','LACT meldet einen Fehler. ')+str(reply.get('data',''))[:100])
     return reply['data']
 def config():
     card=next((d for d in request('list_devices') if d['id'].endswith('-'+gpu.name)),None)
-    if not card:raise RuntimeError('LACT erkennt die Grafikkarte nicht.')
+    if not card:raise RuntimeError(tr('LACT cannot find this card.','LACT erkennt die Grafikkarte nicht.'))
     cfg=request('get_gpu_config',{'id':card['id']}) or {}
     return card,cfg
 def apply(old,new):
     current,ranges,defaults=hardware()
-    if tuple(old)!=current:raise RuntimeError('Werte haben sich geändert. GPU-Menü erneut öffnen.')
-    if not all(type(v)==int and lo<=v<=hi for v,(lo,hi) in zip(new,ranges)):raise ValueError('Außerhalb des Treiberbereichs.')
+    if tuple(old)!=current:raise RuntimeError(tr('Values changed. Reopen GPU settings.','Werte haben sich geändert. GPU-Menü erneut öffnen.'))
+    if not all(type(v)==int and lo<=v<=hi for v,(lo,hi) in zip(new,ranges)):raise ValueError(tr('Outside the driver range.','Außerhalb des Treiberbereichs.'))
     card,cfg=config()
     if (cfg.get('voltage_offset') or 0,cfg.get('power_cap') or defaults[1])!=current:
-        raise RuntimeError('LACT und Treiber melden unterschiedliche Werte. Bitte LACT prüfen.')
+        raise RuntimeError(tr('LACT and the driver disagree. Check LACT.','LACT und Treiber melden unterschiedliche Werte. Bitte LACT prüfen.'))
     if new[0]!=old[0]:
         if new[0]==0:cfg.pop('voltage_offset',None)
         else:cfg['voltage_offset']=new[0]

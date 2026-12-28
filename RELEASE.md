@@ -1,17 +1,21 @@
-## Deutsch · Version 1.0.0
+## Automatic temperature alerts in Gamescope
 
-Erste private Sicherung des Gaming Control Centers. Öffne Sensorverlauf in Steam und wechsle mit L1 / R1 zwischen Temperaturverlauf, Grafikkarte, OSD und Absturzberichten. Mit L3 + R3 erscheint das OSD direkt im Spiel.
+Leave the panel hidden. When CPU temperature exceeds **80 °C** or GPU hotspot exceeds **90 °C**, the full overlay appears for **five seconds** with the affected reading in orange. Adjust thresholds with your controller. Press **L3 + R3** for a manual look.
 
-**Neuinstallation:** Das Paket **Bazzite-Gaming-Control-Center-v1.0.0.zip** und **SHA256SUMS** herunterladen, Prüfsumme kontrollieren und das Archiv entpacken. [Deutsche Anleitung mit Voraussetzungen](https://github.com/heedware/Bazzite-Gaming-Control-Center/blob/v1.0.0/docs/INSTALL.de.md).
+![Example alert](https://raw.githubusercontent.com/heedware/Bazzite-Gaming-Control-Center/v1.1.0/docs/img/en/alerts.png)
 
-Die bestehende manuelle Installation bleibt unverändert. Messungen, persönliche Einstellungen, Zugangsdaten und echte Fehlerberichte sind nicht enthalten. Die Wiederherstellung wurde in einem isolierten Ordner getestet. Ein vollständiger Test auf einem frisch installierten Bazzite steht aus.
+An alternative for players who want more control than Gaming Mode’s MangoHud presets offer. Check FPS, temperatures, watts and GPU fan speed, revisit ten sessions, adjust LACT settings and review crash reports for two games. An optional ChatGPT launcher adds DualSense controls.
 
-## English · Version 1.0.0
+**New in 1.1.0** · English and German menus, language detection, a System tab with opt-in updates, illustrated guides and MIT licensing.
 
-First private release of Gaming Control Center. Open Sensorverlauf through Steam and use L1 / R1 to browse sensor history, GPU controls, overlay settings and crash reports. Press L3 + R3 during a game to toggle the overlay.
+[Installation](https://github.com/heedware/Bazzite-Gaming-Control-Center/blob/v1.1.0/docs/INSTALL.en.md) · Download the named ZIP and SHA256SUMS below.
 
-**Clean install:** Download **Bazzite-Gaming-Control-Center-v1.0.0.zip** and **SHA256SUMS**, verify the checksum and extract the package. [English setup instructions](https://github.com/heedware/Bazzite-Gaming-Control-Center/blob/v1.0.0/docs/INSTALL.en.md).
+## Automatische Temperaturwarnungen in Gamescope
 
-The existing manual setup is unchanged. Personal preferences, recordings, credentials and actual reports are excluded. Staging was tested in an isolated folder. A full restore on a fresh Bazzite installation remains untested.
+Bei **über 80 °C CPU** oder **über 90 °C GPU-Hotspot** erscheint das ausgeblendete OSD **fünf Sekunden** lang. Der betroffene Messwert leuchtet orange. Die Schwellen lassen sich per Controller ändern. **L3 + R3** schaltet die Anzeige manuell um.
 
-[Galerie · Gallery](https://github.com/heedware/Bazzite-Gaming-Control-Center/tree/v1.0.0/docs/img)
+Neben FPS, Temperaturen, Watt und GPU-Lüfterdrehzahl bietet die App zehn Sitzungsverläufe, LACT-Einstellungen, Absturzberichte für zwei Spiele und optional einen ChatGPT-Starter.
+
+**Neu in 1.1.0** · Zweisprachige Menüs, Spracherkennung, System-Reiter mit optionaler Update-Prüfung, bebilderte Anleitungen und MIT-Lizenz.
+
+[Deutsche Anleitung](https://github.com/heedware/Bazzite-Gaming-Control-Center/blob/v1.1.0/docs/INSTALL.de.md)

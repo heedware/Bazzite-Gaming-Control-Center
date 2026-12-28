@@ -1,6 +1,6 @@
 # Restoring on Bazzite
 
-[Project overview](../README.en.md) · [Deutsch](INSTALL.de.md)
+[Project overview](../README.md) · [Deutsch](INSTALL.de.md)
 
 ## 1 · Prerequisites
 
@@ -10,7 +10,7 @@ Start Steam and sign in once. GPU control needs a running LACT daemon. The integ
 
 ## 2 · Verify and install
 
-Download **Bazzite-Gaming-Control-Center-v1.0.0.zip** and **SHA256SUMS** into the same folder from the private release. Run `sha256sum -c SHA256SUMS` there. Extract the archive and open a terminal in the folder containing VERSION.
+Download **Bazzite-Gaming-Control-Center-v1.1.0.zip** and **SHA256SUMS** into the same folder from the [GitHub release](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.1.0). Run `sha256sum -c SHA256SUMS` there. Extract the archive and open a terminal in the folder containing VERSION.
 
 ```bash
 bash check.sh
@@ -53,3 +53,5 @@ Restore these after installation and before your first game. Record LACT values 
 For a managed installation, run `bash update.sh` in the new release directory. You can install an older release the same way when its data formats are compatible. Close the app and back up your data first. The installation manifest is at `~/.local/share/bazzite-gaming-control-center/manifest.json`.
 
 `bash uninstall.sh` disables the managed services and removes their application files. Recordings and personal preferences stay on disk. Remove the shortcuts through Steam's Manage menu. Separately installed journal overrides remain in place.
+
+From v1.1.0, open **System** in Gaming Mode and select the update row. Press Cross to check GitHub, review the version and confirm with Cross. The updater verifies the GitHub SHA-256 digest and requires unchanged managed files. For changes to the file list use the manual update above. Restart the computer after updating.

@@ -1,3 +1,7 @@
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'sensorverlauf'))
+from language import tr
 import os,math,cairo,time
 from Xlib import display,X,Xatom
 from Xlib.ext import shape
@@ -22,7 +26,7 @@ def draw(scale):
     color('8BC1FF');path((374,28),(394,48));path((374,48),(394,28))
     color('B2C7DF');text(496,'LS');text(665,'RS');text(831,'R1')
     color('FFFFFF')
-    for x,s in [(60,'Diktat an/aus'),(253,'Senden'),(406,'Klick'),(534,'Maus'),(703,'Scrollen'),(870,'Hilfe')]:text(x,s)
+    for x,s in [(60,tr('Dictation','Diktat an/aus')),(253,tr('Send','Senden')),(406,tr('Click','Klick')),(534,tr('Mouse','Maus')),(703,tr('Scroll','Scrollen')),(870,tr('Help','Hilfe'))]:text(x,s)
     img.flush();return img
 
 class Guide:

@@ -1,3 +1,5 @@
+import language
+from language import tr
 import gi,sys,os,csv,subprocess,datetime,math
 from pathlib import Path
 gi.require_version('Gtk','4.0')
@@ -8,8 +10,8 @@ unit='sensorverlauf-'+str(os.getuid())+'.service'
 GLib.set_prgname('Sensorverlauf')
 GLib.set_application_name('Sensorverlauf')
 app=Gtk.Application(application_id='de.local.Sensorverlauf')
-names=['GPU','Hotspot','Grafikspeicher','CPU','GPU-Leistung','Lüfter','GPU-Auslastung','GPU-Takt','Spannungsoffset','Powerlimit']
-units=['°C']*4+['W','U/min','%','MHz','mV','W']
+names=['GPU','Hotspot',tr('Video memory','Grafikspeicher'),'CPU',tr('GPU power','GPU-Leistung'),tr('Fan','Lüfter'),tr('GPU load','GPU-Auslastung'),tr('GPU clock','GPU-Takt'),tr('Voltage offset','Spannungsoffset'),tr('Power limit','Powerlimit')]
+units=['°C']*4+['W',tr('RPM','U/min'),'%','MHz','mV','W']
 colors=['#54e0be','#ffad73','#af98ff','#62bbff']
 def label(s,style=''):
  t=Gtk.Label(label=s,xalign=0)
@@ -27,23 +29,23 @@ def color(c,h):
 def stamp(v):return datetime.datetime.fromtimestamp(v).strftime('%H:%M:%S')
 class View:
  def __init__(self):
-  self.win=Gtk.ApplicationWindow(application=app,title='Sensorverlauf',default_width=960,default_height=610)
+  self.win=Gtk.ApplicationWindow(application=app,title=tr('Sensor History','Sensorverlauf'),default_width=960,default_height=610)
   self.win.set_hide_on_close(False)
   css=Gtk.CssProvider()
   css.load_from_data(b'window {background:#0d1620;color:#e6eff9;} .main {padding:24px;} .title {font-size:24px;font-weight:bold;} .muted {color:#a1b7ce;} .panel {background:#162433;border-radius:14px;padding:16px;} button {border-radius:8px;padding:9px;} .go {background:#55dfbf;color:#10242e;font-weight:bold;border:none;} .stat {font-size:19px;font-weight:bold;}')
   Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(),css,600)
   base=box(None,True,'main');self.win.set_child(base)
   top=box(base);head=box(top,True);head.set_hexpand(True)
-  head.append(label('Sensorverlauf','title'));self.status=label('','muted');head.append(self.status)
-  button(top,'Sitzungen',self.overview)
-  button(top,'CSV-Ordner',self.open_folder)
-  self.run=button(top,'Manuell starten',self.toggle);self.run.add_css_class('go')
+  head.append(label(tr('Sensor History','Sensorverlauf'),'title'));self.status=label('','muted');head.append(self.status)
+  button(top,tr('Sessions','Sitzungen'),self.overview)
+  button(top,tr('CSV folder','CSV-Ordner'),self.open_folder)
+  self.run=button(top,tr('Start recording','Manuell starten'),self.toggle);self.run.add_css_class('go')
   pick=box(base);self.file=Gtk.ComboBoxText();self.file.set_hexpand(True);pick.append(self.file)
   self.mode=Gtk.ComboBoxText()
-  for s in ['Alle Temperaturen']+names:self.mode.append_text(s)
+  for s in [tr('All temperatures','Alle Temperaturen')]+names:self.mode.append_text(s)
   self.mode.set_active(0);pick.append(self.mode)
   self.period=Gtk.ComboBoxText()
-  for s in ['Gesamter Lauf','Letzte 30 Min.','Letzte 10 Min.','Letzte 2 Min.']:self.period.append_text(s)
+  for s in [tr('Full session','Gesamter Lauf'),tr('Last 30 min','Letzte 30 Min.'),tr('Last 10 min','Letzte 10 Min.'),tr('Last 2 min','Letzte 2 Min.')]:self.period.append_text(s)
   self.period.set_active(0);pick.append(self.period)
   self.stats=box(base);self.stats.set_homogeneous(True)
   panel=box(base,True,'panel')
@@ -51,7 +53,7 @@ class View:
   self.canvas.set_draw_func(self.draw);self.hover=None
   motion=Gtk.EventControllerMotion();motion.connect('motion',lambda _,x,y:self.point(x));motion.connect('leave',lambda *_:self.point(None));self.canvas.add_controller(motion)
   self.details=label('','muted');panel.append(self.details)
-  self.note=label('Gamescope  ·  Alle 3 Sekunden während eines Steam-Spiels  ·  Die letzten 10 Spielstarts bleiben gespeichert.','muted');self.note.set_wrap(True);base.append(self.note)
+  self.note=label(tr('Gamescope  ·  A sample every 3 seconds during play  ·  Keeps the last 10 Steam sessions.','Gamescope  ·  Alle 3 Sekunden während eines Steam-Spiels  ·  Die letzten 10 Spielstarts bleiben gespeichert.'),'muted');self.note.set_wrap(True);base.append(self.note)
   self.paths=[];self.rows=[];self.busy=False;self.key=None;self.active=False
   for w in [self.file,self.mode,self.period]:w.connect('changed',lambda *_:self.load())
   self.refresh();GLib.timeout_add_seconds(2,self.refresh)
@@ -67,13 +69,13 @@ class View:
   folder=self.paths[i].parent if i>=0 else history
   Gio.AppInfo.launch_default_for_uri(folder.as_uri(),None)
  def overview(self,*_):
-  win=Gtk.Window(title='Letzte Spielstarts',transient_for=self.win,modal=True,default_width=840,default_height=530)
+  win=Gtk.Window(title=tr('Recent sessions','Letzte Spielstarts'),transient_for=self.win,modal=True,default_width=840,default_height=530)
   base=box(None,True,'main');win.set_child(base)
-  base.append(label('Letzte 10 Spielstarts','title'))
-  base.append(label('Durchschnitt / höchster Messwert in °C    ·    Spiel anklicken für den Verlauf','muted'))
+  base.append(label(tr('Last 10 game sessions','Letzte 10 Spielstarts'),'title'))
+  base.append(label(tr('Average / peak in °C    ·    Select a game to open its graph','Durchschnitt / höchster Messwert in °C    ·    Spiel anklicken für den Verlauf'),'muted'))
   scroll=Gtk.ScrolledWindow(vexpand=True);base.append(scroll);panel=box(None,True);scroll.set_child(panel)
   grid=Gtk.Grid(column_spacing=16,row_spacing=8);panel.append(grid)
-  for j,title in enumerate(['Beginn und Spiel','GPU','Hotspot','VRAM','CPU']):grid.attach(label(title,'muted'),j,0,1,1)
+  for j,title in enumerate([tr('Start and game','Beginn und Spiel'),'GPU','Hotspot','VRAM','CPU']):grid.attach(label(title,'muted'),j,0,1,1)
   n=0
   for i,path in enumerate(self.paths):
    if path.parent!=history:continue
@@ -88,13 +90,13 @@ class View:
       except ValueError:pass
    for j,v in enumerate(values,1):
     grid.attach(label(f'{sum(v)/len(v):.1f} / {max(v):g}' if v else '—'),j,n,1,1)
-  if not n:panel.append(label('Noch keine Gamescope-Sitzungen gespeichert.'))
+  if not n:panel.append(label(tr('No Gamescope sessions recorded yet.','Noch keine Gamescope-Sitzungen gespeichert.')))
   win.present()
  def toggle(self,*_):
   if self.busy:return
   self.busy=True;self.run.set_sensitive(False)
   cmd=['systemctl','stop',unit] if self.active else ['systemd-run','--collect','--unit='+unit,'--uid='+str(os.getuid()),'--property=RuntimeMaxSec=2h','/usr/bin/python3',str(root/'Gamescope-Messung.py')]
-  self.note.set_text('Warte auf Systemfreigabe …')
+  self.note.set_text(tr('Waiting for system approval …','Warte auf Systemfreigabe …'))
   import threading
   def task():
    r=subprocess.run(cmd,capture_output=True,text=True)
@@ -102,14 +104,14 @@ class View:
   threading.Thread(target=task,daemon=True).start()
  def done(self,err,msg):
   self.busy=False;self.run.set_sensitive(True)
-  self.note.set_text(('Fehler · '+msg.strip())[:210] if err else 'Messintervall 1 Sekunde  ·  Automatisches Ende nach 2 Stunden  ·  CSV bleibt gespeichert.')
+  self.note.set_text((tr('Error · ','Fehler · ')+msg.strip())[:210] if err else tr('One sample per second  ·  Stops after two hours  ·  CSV retained.','Messintervall 1 Sekunde  ·  Automatisches Ende nach 2 Stunden  ·  CSV bleibt gespeichert.'))
   self.refresh()
   if self.active:self.file.set_active(0)
  def refresh(self):
   r=subprocess.run(['systemctl','is-active',unit],capture_output=True,text=True)
   self.active=r.stdout.strip() in ('active','activating','deactivating')
-  self.run.set_label('Manuell stoppen' if self.active else 'Manuell starten')
-  self.status.set_text('Manuelle Aufnahme läuft' if self.active else ('Dienststatus unbekannt' if r.stderr else 'Keine manuelle Aufnahme'))
+  self.run.set_label(tr('Stop recording','Manuell stoppen') if self.active else tr('Start recording','Manuell starten'))
+  self.status.set_text(tr('Recording manually','Manuelle Aufnahme läuft') if self.active else (tr('Service status unknown','Dienststatus unbekannt') if r.stderr else tr('Manual recording idle','Keine manuelle Aufnahme')))
   files=sorted(history.glob('*.csv'),reverse=True)[:10]+sorted(root.glob('Sensoren-*.csv'),reverse=True)
   if files!=self.paths:
    self.paths=files;self.file.remove_all()
@@ -141,7 +143,7 @@ class View:
    card=box(self.stats,True,'panel')
    title=label('');title.set_markup(f'<span foreground="{colors[(j-1)%4]}">●  {names[j-1]}</span>');card.append(title)
    card.append(label(f'{v[-1]:g} {units[j-1]}' if v else '—','stat'))
-   card.append(label(f'Ø {sum(v)/len(v):.1f}   Max {max(v):g}' if v else 'Keine Werte','muted'))
+   card.append(label(f'Ø {sum(v)/len(v):.1f}   Max {max(v):g}' if v else tr('No readings','Keine Werte'),'muted'))
   self.low=math.floor(min(vals)/5)*5-5 if vals else 0
   self.high=math.ceil(max(vals)/5)*5+5 if vals else 100
   self.point(self.hover)
@@ -150,8 +152,8 @@ class View:
  def draw(self,_,c,w,h):
   c.set_font_size(13);color(c,'#acc4da')
   if not self.rows:
-   c.move_to(22,h/2);c.show_text('Noch keine Daten. Starte ein Steam-Spiel im Gamescope-Modus.')
-   GLib.idle_add(self.details.set_text,'Gespeicherte Messungen erscheinen oben in der Datumsauswahl.');return
+   c.move_to(22,h/2);c.show_text(tr('No data yet. Start a Steam game in Gamescope.','Noch keine Daten. Starte ein Steam-Spiel im Gamescope-Modus.'))
+   GLib.idle_add(self.details.set_text,tr('Choose a recorded session from the date selector.','Gespeicherte Messungen erscheinen oben in der Datumsauswahl.'));return
   t=self.rows[0][0];dt=max(1,self.rows[-1][0]-t);W=max(1,w-94);H=h-50
   X=lambda r:54+(r[0]-t)/dt*W
   Y=lambda v:14+H*(self.high-v)/(self.high-self.low)
@@ -199,7 +201,7 @@ def activate(a):
   a.view=View()
   try:
    a.tray=Tray()
-   button(a.view.win.get_child().get_first_child(),'Ausblenden',lambda *_:a.view.win.hide())
+   button(a.view.win.get_child().get_first_child(),tr('Hide','Ausblenden'),lambda *_:a.view.win.hide())
   except dbus.DBusException as e:print(e,file=sys.stderr)
 app.connect('activate',activate)
 app.run()
