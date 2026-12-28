@@ -1,0 +1,15 @@
+[Unit]
+Description=Lokale Absturzberichte für Cronos und Silent Hill Townfall
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 "%h/.local/share/sensorverlauf/absturzmonitor.py" "%h/.local/share/sensorverlauf/berichte"
+Restart=on-failure
+RestartSec=15
+UMask=0077
+Nice=15
+NoNewPrivileges=yes
+Environment=LD_PRELOAD=
+
+[Install]
+WantedBy=default.target

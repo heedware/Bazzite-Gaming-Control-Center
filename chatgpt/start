@@ -1,0 +1,8 @@
+#!/bin/sh
+cd "$HOME/.local/share/chatgpt-steam" || exit 1
+unset LD_LIBRARY_PATH
+export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
+mic=$(pactl list short sources 2>/dev/null | awk '$2 ~ /^alsa_input.*DualSense/ {print $2; exit}')
+if [ -n "$mic" ]; then export PULSE_SOURCE="$mic"; fi
+export GTK_THEME=Adwaita:dark
+exec /usr/bin/python3 controller.py

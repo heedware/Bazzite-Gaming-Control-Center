@@ -1,0 +1,15 @@
+[Unit]
+Description=Sensorverlauf OSD (DualSense L3 + R3)
+PartOf=gamescope-session-plus@ogui-steam.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 "%h/.local/share/sensorverlauf/osd.py"
+Restart=on-failure
+RestartSec=15
+Nice=10
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=gamescope-session-plus@ogui-steam.service

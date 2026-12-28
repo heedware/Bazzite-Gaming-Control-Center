@@ -1,0 +1,4 @@
+#!/bin/sh
+cd "$HOME/.local/share/sensorverlauf" || exit 1
+export SDL_VIDEODRIVER=x11 SDL_VIDEO_DRIVER=x11
+exec /usr/bin/python3 ./Sensorverlauf-TV.py

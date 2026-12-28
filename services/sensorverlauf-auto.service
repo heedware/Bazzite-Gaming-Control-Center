@@ -1,0 +1,15 @@
+[Unit]
+Description=Sensorverlauf für Steam-Spiele in Gamescope
+PartOf=gamescope-session-plus@ogui-steam.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 "%h/.local/share/sensorverlauf/automatik.py"
+Restart=on-failure
+RestartSec=5
+Nice=10
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=gamescope-session-plus@ogui-steam.service

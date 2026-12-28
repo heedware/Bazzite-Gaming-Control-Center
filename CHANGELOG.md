@@ -1,0 +1,16 @@
+# Versionen · Releases
+
+## [1.0.0](https://github.com/heedware/Bazzite-Gaming-Control-Center/releases/tag/v1.0.0)
+
+**Erste private Ausgabe · First private release**
+
+| Bereich / Area | Deutsch | English |
+|---|---|---|
+| Sensorverlauf | Zehn Spielsitzungen, KDE- und TV-Ansicht | Ten game sessions with KDE and TV views |
+| LACT | Spannung und Leistung mit befristetem Test | Voltage and power controls with timed confirmation |
+| OSD | L3 + R3, Temperaturwarnungen und FPS-Verlauf | L3 + R3, temperature alerts and FPS history |
+| Diagnose | Lokale Berichte für Cronos und Townfall | Local reports for Cronos and Townfall |
+| Controller | Optionaler ChatGPT-Starter mit Tastenhilfe | Optional ChatGPT launcher with controller hints |
+| Wiederherstellung / Restore | Installationsprüfung, Einrichtung, Update und Rückbau | Preflight, setup, update and removal |
+
+[Installieren](docs/INSTALL.de.md) · [Install](docs/INSTALL.en.md) · [Tests](docs/TESTS.md)
