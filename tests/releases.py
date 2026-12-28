@@ -17,7 +17,7 @@ with tempfile.TemporaryDirectory() as d:
             lang.save('auto');assert lang.detect()==expected
     (home/'.test-home').touch()
     subprocess.run(['sh',str(ROOT/'install.sh'),'--stage',d,'--chatgpt'],check=True)
-    tag='v1.3.0'
+    tag='v1.4.0'
     name=up.PROJECT+'-'+tag
     url=f'https://github.com/{up.REPO}/releases/download/{tag}/{name}.zip'
     def archive(extra=False):

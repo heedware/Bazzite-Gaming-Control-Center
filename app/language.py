@@ -13,7 +13,7 @@ def choice():
     return lang if lang in CHOICES else 'auto'
 
 def detect():
-    selected = os.getenv('BGCC_LANG') or choice()
+    selected = os.getenv('COUCH_SENSORS_LANG') or choice()
     if selected in ('de', 'en'):
         return selected
     for name in ('LANGUAGE', 'LC_ALL', 'LC_MESSAGES', 'LANG'):

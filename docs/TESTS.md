@@ -1,4 +1,4 @@
-# Tests · v1.2.0
+# Tests · v1.3.0
 
 | Prüfung / Check | Umfang / Scope |
 |---|---|
@@ -15,5 +15,5 @@
 Test the SDL window and input loop on a virtual UHD display · Test auf einem virtuellen UHD-Bildschirm
 
 ```bash
-BGCC_TEST_SCREEN=3840x2160 xvfb-run -a -s "-screen 0 3840x2160x24" python3 tests/controller.py
+COUCH_SENSORS_TEST_SCREEN=3840x2160 xvfb-run -a -s "-screen 0 3840x2160x24" python3 tests/controller.py
 ```

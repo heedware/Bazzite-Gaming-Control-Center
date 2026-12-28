@@ -10,7 +10,7 @@ Start Steam and sign in once. GPU control needs a running LACT daemon. The integ
 
 ## 2 · Verify and install
 
-Download **Couch-Sensors-for-Bazzite-Gamescope-v1.2.0.zip** and **SHA256SUMS** into the same folder from the [GitHub release](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/tag/v1.2.0). Run `sha256sum -c SHA256SUMS` there. Extract the archive and open a terminal in the folder containing VERSION.
+Download **Couch-Sensors-for-Bazzite-Gamescope-v1.3.0.zip** and **SHA256SUMS** into the same folder from the [GitHub release](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/tag/v1.3.0). Run `sha256sum -c SHA256SUMS` there. Extract the archive and open a terminal in the folder containing VERSION.
 
 ```bash
 bash check.sh
@@ -26,7 +26,7 @@ Steam handles registration through `steamos-add-to-steam`. With multiple account
 
 ## 3 · Verify
 
-Re-enter Gaming Mode. Start a game, toggle the overlay with L3 + R3, exit the game and open Sensorverlauf. Look for your latest session at the top. Installation leaves power and voltage settings unchanged.
+Re-enter Gaming Mode. Start a game, toggle the overlay with L3 + R3, exit the game and open Couch Sensors. Look for your latest session at the top. Installation leaves power and voltage settings unchanged.
 
 ```bash
 systemctl --user is-enabled sensorverlauf-auto.service sensorverlauf-osd.service spiel-absturzmonitor.service
@@ -50,11 +50,11 @@ Restore these after installation and before your first game. Record LACT values 
 
 ## Updates and removal
 
-For a managed installation, run `bash update.sh` in the new release directory. You can install an older release the same way when its data formats are compatible. Close the app and back up your data first. The installation manifest is at `~/.local/share/bazzite-gaming-control-center/manifest.json`.
+For a managed installation, run `bash update.sh` in the new release directory. You can install an older release the same way when its data formats are compatible. Close the app and back up your data first. The installation manifest is at `~/.local/share/couch-sensors/manifest.json`. Existing installations retain their original manifest location.
 
 `bash uninstall.sh` disables the managed services and removes their application files. Recordings and personal preferences stay on disk. Remove the shortcuts through Steam's Manage menu. Separately installed journal overrides remain in place.
 
-From v1.1.0, open **System** in Gaming Mode and select the update row. Press Cross to check GitHub, review the version and confirm with Cross. The updater verifies the GitHub SHA-256 digest and requires unchanged managed files. For changes to the file list use the manual update above. Restart the computer after updating.
+From v1.2.0, open **System** in Gaming Mode and select the update row. Use Cross or A to check GitHub and confirm the version after review. The updater verifies the GitHub SHA-256 digest and requires unchanged managed files. For changes to the file list use the manual update above. Restart the computer after updating.
 
 ## Upgrading from 1.1.x
 

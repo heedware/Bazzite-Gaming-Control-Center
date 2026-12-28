@@ -1,19 +1,25 @@
 ## Couch Sensors for Bazzite / Gamescope
 
-An independent community project by heedware. Keep your screen clear until CPU, GPU hotspot or optional VRAM alerts appear. Check FPS, watts and fan speed with L3 + R3 or an optional keyboard shortcut.
+**Choose what stays on screen and what only appears when it matters.** Move the overlay away from a minimap, hide individual readings and set a cooldown that applies independently to each temperature sensor. Even a hidden sensor can warn you.
 
-This release handles longer Gamescope FPS intervals, animates the GPU fan when it spins, filters utility launches from session history and uses controller symbols in confirmation dialogs.
+- Switch between Appearance, Readings and Alerts with L2 / R2 or LT / RT. Preview changes before returning to a game.
+- Try compact mode, optional OLED pixel shift and two-stage warning colors.
+- Choose PlayStation or Xbox prompts in System. Physical Xbox hardware is still unverified.
+- Review up to ten game starts on one screen. Stage Zero RPM changes on supported LACT setups.
 
-**Coming from 1.1.x?** [Update manually once after the repository move](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/blob/v1.2.0/docs/INSTALL.en.md#upgrading-from-11x).
+![Overlay preview](https://raw.githubusercontent.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/v1.3.0/docs/img/en/overlay-settings-4k.png)
 
-![Overlay settings with sample values](https://raw.githubusercontent.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/v1.2.0/docs/img/en/overlay-settings-4k.png)
+From 1.2.0, use **System → Updates**. For 1.1.x or a fresh installation, follow the [installation guide](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/blob/v1.3.0/docs/INSTALL.en.md). Use the versioned ZIP and SHA256SUMS below.
 
-## Vom Sofa aus die Temperaturen im Blick behalten
+## Deutsch
 
-Unabhängiges Community-Projekt von heedware. Lass das OSD ausgeblendet, bis CPU, GPU-Hotspot oder optional VRAM zu warm werden. Mit L3 + R3 oder einer frei wählbaren Taste prüfst du FPS, Watt und Lüfterdrehzahl.
+**Du entscheidest, welche Werte du ständig siehst und welche erst bei einer Warnung erscheinen.** Verschiebe das OSD aus dem Bereich der Minikarte und blende einzelne Werte aus. Die Warnpause gilt für jeden Sensor separat.
 
-Die Anzeige überbrückt längere FPS-Messpausen. Das Lüftersymbol dreht sich bei laufendem Lüfter. Die Sitzungsübersicht filtert Hilfsprogramme heraus und die Bestätigungsdialoge zeigen Controller-Symbole.
+- Mit L2 / R2 oder LT / RT zwischen Darstellung, Messwerten und Warnungen wechseln. Die Vorschau zeigt Änderungen sofort.
+- Kompaktmodus, optionale OLED-Pixelverschiebung und zweistufige Warnfarben einstellen.
+- Unter System PlayStation- oder Xbox-Symbole wählen. Ein echter Xbox-Controller wurde bisher nicht getestet.
+- Bis zu zehn Spielstarts auf einer Seite vergleichen und Zero RPM bei unterstützten LACT-Konfigurationen einstellen.
 
-**Wechsel von 1.1.x** – [Einmalig manuell auf die neue Adresse umstellen](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/blob/v1.2.0/docs/INSTALL.de.md#umstieg-von-11x).
+![OSD-Vorschau](https://raw.githubusercontent.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/v1.3.0/docs/img/de/overlay-settings-4k.png)
 
-![OSD-Einstellungen mit Beispieldaten](https://raw.githubusercontent.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/v1.2.0/docs/img/de/overlay-settings-4k.png)
+Ab 1.2.0 unter **System → Updates** aktualisieren. Für 1.1.x und Neuinstallationen die [Installationsanleitung](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/blob/v1.3.0/docs/INSTALL.de.md) sowie das ZIP mit Versionsnummer und SHA256SUMS verwenden.

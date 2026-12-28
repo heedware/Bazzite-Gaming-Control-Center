@@ -1,5 +1,11 @@
 # Versionen · Releases
 
+## 1.3.0 · Couch Sensors
+
+Three overlay sections with live previews, per-sensor cooldowns, optional pixel shift, Zero RPM controls on supported cards and Xbox button prompts.
+
+Drei OSD-Bereiche mit Live-Vorschau, Warnpause je Sensor, optionale Pixelverschiebung, Zero RPM bei unterstützten Karten und Xbox-Tastensymbole.
+
 ## 1.2.0 · Couch Sensors for Bazzite / Gamescope
 
 New repository address, steadier FPS display, animated fan, optional VRAM alerts and keyboard shortcut, controller symbols and session filtering.

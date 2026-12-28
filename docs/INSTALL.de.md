@@ -10,7 +10,7 @@ Installiere Bazzite, starte Steam einmal und melde dich an. LACT mit laufendem D
 
 ## 2 · Prüfen und installieren
 
-Lade im [GitHub-Release](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/tag/v1.2.0) das Archiv **Couch-Sensors-for-Bazzite-Gamescope-v1.2.0.zip** und **SHA256SUMS** in denselben Ordner. Dort kannst du die Datei mit `sha256sum -c SHA256SUMS` prüfen. Entpacke sie und öffne den Ordner mit der Datei VERSION in Konsole.
+Lade im [GitHub-Release](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/tag/v1.3.0) das Archiv **Couch-Sensors-for-Bazzite-Gamescope-v1.3.0.zip** und **SHA256SUMS** in denselben Ordner. Dort kannst du die Datei mit `sha256sum -c SHA256SUMS` prüfen. Entpacke sie und öffne den Ordner mit der Datei VERSION in Konsole.
 
 ```bash
 bash check.sh
@@ -26,7 +26,7 @@ Steam fügt die Anwendungen über `steamos-add-to-steam` hinzu. Bei mehreren Ste
 
 ## 3 · Prüfen
 
-Wechsle erneut in den Gaming-Modus. Starte ein Spiel, schalte mit L3 + R3 das OSD ein, beende das Spiel und öffne Sensorverlauf. Die neue Sitzung sollte oben stehen. Die App startet ohne automatische Änderung von Spannung oder Powerlimit.
+Wechsle erneut in den Gaming-Modus. Starte ein Spiel, schalte mit L3 + R3 das OSD ein, beende das Spiel und öffne Couch Sensors. Die neue Sitzung sollte oben stehen. Die App startet ohne automatische Änderung von Spannung oder Powerlimit.
 
 ```bash
 systemctl --user is-enabled sensorverlauf-auto.service sensorverlauf-osd.service spiel-absturzmonitor.service
@@ -50,11 +50,11 @@ Kopiere diese Daten nach der Installation vor der ersten Spielrunde zurück. LAC
 
 ## Aktualisieren und entfernen
 
-Für eine durch diese Skripte verwaltete Installation im neuen Versionsordner `bash update.sh` starten. Ein älterer Release kann auf demselben Weg eingespielt werden, sofern die Datenformate kompatibel sind. Schließe vorher die App und sichere deine Daten. Alle Dienste und Dateien der Installation sind in `~/.local/share/bazzite-gaming-control-center/manifest.json` erfasst.
+Für eine durch diese Skripte verwaltete Installation im neuen Versionsordner `bash update.sh` starten. Ein älterer Release kann auf demselben Weg eingespielt werden, sofern die Datenformate kompatibel sind. Schließe vorher die App und sichere deine Daten. Alle Dienste und Dateien der Installation sind in `~/.local/share/couch-sensors/manifest.json` erfasst. Bestehende Installationen behalten den bisherigen Speicherort.
 
 `bash uninstall.sh` deaktiviert die verwalteten Dienste und entfernt die verwalteten App-Dateien. Eigene Messdaten und Einstellungen bleiben liegen. Entferne die Steam-Verknüpfungen in Steam über Verwalten. Eine separat angelegte Journalregel bleibt bestehen.
 
-Ab v1.1.0 kannst du im Gaming Mode unter **System** die Update-Zeile auswählen. Mit Kreuz prüfst du GitHub und nach Prüfung der Version bestätigst du mit Kreuz. Die App prüft die SHA-256-Prüfsumme von GitHub und setzt unveränderte verwaltete Dateien voraus. Bei geänderter Dateiliste nutze das manuelle Update oben. Starte den Rechner danach neu.
+Ab v1.2.0 kannst du im Gaming Mode unter **System** die Update-Zeile auswählen. Mit Kreuz oder A prüfst du GitHub und bestätigst die gewünschte Version. Die App prüft die SHA-256-Prüfsumme von GitHub und setzt unveränderte verwaltete Dateien voraus. Bei geänderter Dateiliste nutze das manuelle Update oben. Starte den Rechner danach neu.
 
 ## Umstieg von 1.1.x
 

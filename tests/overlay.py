@@ -55,3 +55,33 @@ w.spin(1200,3);first=w.win.put_image.call_args.args[-1]
 w.spin(1200,3.1)
 assert first!=w.win.put_image.call_args.args[-1]
 print('FPS, VRAM and fan OK')
+
+osd.LIMITS.update(cpu=80,gpu=78)
+osd.OPTIONS.update(pause=30,seconds=5)
+a=osd.Alerts()
+a.update(1,{'cpu':83},True)
+a.update(4,{'cpu':78},True)
+a.update(7,{'cpu':82},True)
+assert a.until==6
+a.update(8,{'cpu':82,'gpu':79},True)
+assert a.until==13 and a.triggered=={'gpu'}
+a.update(31,{'cpu':80},True)
+a.update(32,{'cpu':81},True)
+assert a.until==37
+for corner,expected in enumerate([(1582,18),(18,18),(1582,774),(18,774)]):
+    osd.OPTIONS.update(corner=corner,margin=18,shift=0)
+    assert osd.position(1920,1080,320,288,1,0)==expected
+    osd.OPTIONS['shift']=1
+    assert osd.position(1920,1080,320,288,1,120)!=expected
+for small in (0,1):
+    osd.OPTIONS.update(compact=small)
+    for mask in range(1,256):
+        for i,k in enumerate(osd.backend.metrics):osd.OPTIONS['show_'+k]=int(bool(mask&(1<<i)))
+        img=osd.panel({'cpu':87,'gpu':78,'mem':92,'hot':101,'fan':1200},[60,90])
+        assert img.get_height()<=288
+assert img.get_width()<320
+osd.OPTIONS.update(compact=0,graph=1)
+assert osd.panel({},[]).get_height()==288
+osd.OPTIONS.update(animate=0)
+w.win.reset_mock();w.spin(1200,5);w.win.put_image.assert_not_called()
+print('All layouts, per-sensor cooldown and OLED movement OK')

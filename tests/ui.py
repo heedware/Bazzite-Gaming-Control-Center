@@ -27,7 +27,14 @@ with tempfile.TemporaryDirectory() as d:
             g['action']('up');g['action']('right');g['draw']()
             assert b.keys[b.settings()['keyboard']]=='F1'
             g['action']('left');assert b.settings()['keyboard']==0
-            g['cursor']=g['listkeys'].index('mem')
+            g['action']('subnext');g['action']('open');g['draw']()
+            assert b.settings()['show_fps']==0
+            g['action']('square');assert b.settings()['show_fps']==1
+            g['action']('subnext')
+            g['cursor']=g['groups'][2].index('gpu')
+            g['action']('open');assert b.settings()['gpu']==80
+            g['action']('open');assert b.settings()['gpu']==0
+            g['cursor']=g['groups'][2].index('mem')
             g['action']('open');assert b.settings()['mem']==90
             g['action']('right');assert b.settings()['mem']==91
             g['action']('open');assert b.settings()['mem']==0
@@ -52,3 +59,41 @@ with tempfile.TemporaryDirectory() as tmp:
     for appid in ('9000000000','123'):
         (folder/f'20260101-100000-000000_{appid}_Steam.csv').touch()
     assert len(recorder.game_files(folder))==1 and '_123_' in recorder.game_files(folder)[0].name
+
+# Mock LACT and the driver for every change, including the timed preview.
+from unittest.mock import patch
+from copy import deepcopy
+cfg={'power_cap':300,'voltage_offset':-70,'pmfw_options':{'zero_rpm':False,'zero_rpm_threshold':50}}
+hw=((-70,300),((-200,0),(200,370)),(0,320))
+with patch.object(b,'hardware',return_value=hw),patch.object(b,'zero_rpm',return_value=False),patch.object(b,'config',side_effect=lambda:({'id':'demo'},deepcopy(cfg))),patch.object(b,'request',return_value=15) as send:
+    g['change'](1)
+    for k in ('down','down','right','square'):g['action'](k)
+    assert g['draft']==[0,320,True]
+    g['action']('back')
+    assert g['draft']==[-70,300,False]
+    g['action']('right');g['action']('open');g['draw']()
+    send.assert_not_called()
+    g['allow']=0;g['action']('open');g['draw']()
+    expected=deepcopy(cfg);expected['pmfw_options']['zero_rpm']=True
+    send.assert_called_once_with('set_gpu_config',{'id':'demo','config':expected})
+    g['allow']=0;g['action']('open')
+    send.assert_called_with('confirm_pending_config',{'command':'revert'})
+    assert not b.zero_available(dict(cfg,fan_control_enabled=True,fan_control_settings={'mode':'static'}),False)
+    assert not b.zero_available(cfg,True)
+    assert not b.zero_available({},None)
+print('Zero RPM OK')
+
+with tempfile.TemporaryDirectory() as tmp:
+    b.base=Path(tmp);b.prefs=b.base/'osd.json';b.flag=b.base/'hotspot-aus'
+    g=runpy.run_path(str(src/'Sensorverlauf-TV.py'))['main'].__globals__
+    g['change'](4)
+    for k in ('down','right'):g['action'](k)
+    assert g['layout']==1 and b.settings()['xbox']==0
+    g['draw']();g['action']('open')
+    assert b.settings()['xbox']==1
+    g=runpy.run_path(str(src/'Sensorverlauf-TV.py'))['main'].__globals__
+    assert g['layout']==1
+    for i in range(5):g['change'](i);g['draw']()
+    g['action']('down');g['action']('left');g['action']('open')
+    assert b.settings()['xbox']==0
+print('Controller profiles OK')

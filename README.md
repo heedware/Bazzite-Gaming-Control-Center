@@ -1,6 +1,6 @@
 ![Couch Sensors for Bazzite / Gamescope with an example of its compact performance overlay](docs/img/en/banner.png)
 
-**English** · [Deutsch](README.de.md)　|　[Download v1.2.0](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/tag/v1.2.0)　|　[Installation](docs/INSTALL.en.md)　|　[Compatibility](docs/COMPATIBILITY.md)　|　[MIT](LICENSE)
+**English** · [Deutsch](README.de.md)　|　[Download v1.3.0](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/tag/v1.3.0)　|　[Installation](docs/INSTALL.en.md)　|　[Compatibility](docs/COMPATIBILITY.md)　|　[MIT](LICENSE)
 
 # Couch Sensors for Bazzite / Gamescope
 
@@ -8,86 +8,71 @@
 
 [Overlay settings in 4K](#overlay-settings) · [Upgrading from 1.1.x](docs/INSTALL.en.md#upgrading-from-11x)
 
-## Keep the game in view from the couch
+## Keep the screen clear until you need a reading
 
-Wondering how hot your GPU gets an hour into a game? Leave the screen clear. **Couch Sensors appears for five seconds when a temperature crosses your limit.** Press **L3 + R3** whenever you want a closer look.
+When the fans get louder mid-game, press **L3 + R3** to see GPU power, fan speed and hotspot temperature together. Press the sticks again and the overlay disappears.
 
-| What you want to know | How Couch Sensors helps |
-|---|---|
-| Why did the PC get louder? | Check GPU power, temperature and fan RPM side by side. The fan icon spins when the sensor reports movement and stops at zero RPM. |
-| Was that temperature spike brief? | Review the graph, average and peak for your last ten detected game sessions. Launching the viewer itself leaves those slots for your games. |
-| Did a different power limit help? | Replay the same scene. Check FPS and watts as you play, then compare the temperature curves afterwards. |
-| Is the overlay covering part of the game? | Adjust size and opacity with the controller. A preview lets you check legibility from your seat without leaving Gaming Mode. |
+**Couch Sensors can warn you even while the overlay is hidden.** When the CPU rises above **80 °C** or the GPU hotspot exceeds **90 °C**, the panel appears for **five seconds** and highlights the reading. A second sensor crossing its threshold restarts the timer. A reading that stays high won’t keep interrupting you.
 
-I play Bazzite on a TV with a DualSense. The built-in MangoHud presets didn't quite fit the way I play. I wanted a smaller panel, fewer numbers and the freedom to decide **when** it appears, all from the couch. So I built an independent overlay that I can configure **inside Gamescope with a controller**.
+![Five-second alert with simulated CPU and hotspot readings](docs/img/en/alerts.png)
 
-MangoHud itself offers many settings. This project is an alternative for anyone who finds the presets available through Gaming Mode too rigid. You can leave the built-in overlay off. The app reads Linux sensors and Gamescope's own frame statistics.
-
-## Automatic alerts, even with the overlay hidden
-
-![Example of a five-second alert with the CPU and GPU hotspot readings in orange](docs/img/en/alerts.png)
-
-Imagine the CPU reaches **82 °C** during a fight. The panel appears in the upper-right corner, highlights the CPU reading in orange and disappears after five seconds. You can keep playing.
-
-| Trigger | Default behavior |
-|---|---|
-| CPU rises above **80 °C** | Highlight the CPU temperature |
-| GPU hotspot rises above **90 °C** | Highlight the hotspot temperature |
-| VRAM rises above your chosen limit | Optional. Highlight the memory temperature. |
-| Both exceed their limits | Highlight both readings in the same panel |
-| Another threshold is crossed during an alert | Restart the five-second timer |
-| A reading stays above its limit | No repeated pop-ups until it drops to the limit or below and rises again |
-
-**Triangle** in Sensor History toggles automatic alerts. Set your own thresholds and duration in **Overlay settings**. A panel you opened with **L3 + R3** stays open until you close it. Alerts are visual cues, not thermal protection.
+I play on a TV with a controller. I wanted more control over size, content and timing than the MangoHud presets in Gaming Mode gave me. Couch Sensors lets you tune its own overlay inside Gamescope. You can leave the built-in overlay off.
 
 ## Overlay settings
 
-![Overlay settings with example readings](docs/img/en/overlay-settings-4k.png)
+Use **L2 / R2** or **LT / RT** to move between three sections. The live preview responds immediately using sample data. Your preferences stay on your machine.
 
-[View full 4K screenshot](docs/img/en/overlay-settings-4k.png)
+![Appearance settings with live preview and shortcuts](docs/img/en/overlay-settings-4k.png)
 
-**Watch GPU memory temperature.** Select “VRAM above” and press ✕ to start at 90 °C. Adjust in 1 °C steps from 60 to 110 °C or press ✕ again to turn it off. Automatic alerts must be enabled.
+[Appearance in 4K](docs/img/en/overlay-settings-4k.png) · [Readings in 4K](docs/img/en/metrics.png) · [Alerts in 4K](docs/img/en/warnings.png)
 
-**Check on demand.** Press L3 and R3 together or choose a single key under “Keyboard shortcut”. F8 is an example in the screenshot. The game also receives that key. The VRAM alert and keyboard shortcut are off by default.
+**Appearance** – If the panel covers a minimap, move it to another corner and adjust the margin. Set the size, opacity and compact layout from your seat. Optional OLED pixel shift moves the panel a few pixels every two minutes. Choose a keyboard shortcut or turn off the fan animation independently.
 
-Use the D-pad to adjust **size, opacity, CPU threshold, GPU hotspot threshold and alert duration**. The preview uses sample values so you can see the warning colors without heating up your hardware. Changes are saved locally.
-
-The panel shows FPS with a short trend line, CPU and GPU temperatures and watts, GPU hotspot, VRAM temperature and GPU fan speed. A dash means the reading is unavailable. CPU watts are estimated from package energy. FPS comes from Gamescope and may differ from an in-game counter.
-
-Gamescope reports FPS at intervals. The overlay holds the last sample across short gaps and shows a dash before the first sample or after a prolonged interruption.
-
-## After a session
-
-| Sensor history | Graphics card |
+| Readings | Alerts |
 |---|---|
-| [![Sensor History showing four temperature curves](docs/img/en/history.png)](docs/img/en/history.png) | [![LACT voltage and power settings](docs/img/en/gpu.png)](docs/img/en/gpu.png) |
-| Sample every three seconds during detected Steam sessions. Browse the latest ten sessions, isolate a curve and compare averages and peaks. The KDE desktop viewer also offers CSV access and manual recordings. | Stage voltage offset and power limit edits in 5 mV and 5 W steps. Review both values, start a timed LACT trial and confirm or revert. Square stages defaults for those two fields. |
-| **Crash reports** | **System and updates** |
-| [![Unreal reports grouped by game and exit phase](docs/img/en/reports.png)](docs/img/en/reports.png) | [![Language selection and optional GitHub release check](docs/img/en/system.png)](docs/img/en/system.png) |
-| Inspect local Unreal reports for *Cronos: The New Dawn* and *SILENT HILL: Townfall*. See if exit was requested, browse call stacks and compare selected journal messages with ordinary Steam exits. | Choose Automatic, English or Deutsch. Check for stable GitHub releases on demand, review the offered version and explicitly confirm installation. |
+| ![Select individual readings](docs/img/en/metrics.png) | ![Choose alert colors and limits](docs/img/en/warnings.png) |
+| Pick FPS, CPU and GPU temperatures, watts per chip, hotspot, VRAM and fan RPM individually. Empty rows disappear. The FPS graph has its own switch. | Choose CPU, GPU, hotspot and VRAM limits. GPU and VRAM alerts start off. Set duration from 2 to 20 seconds and cooldown from 0 to 300 seconds per sensor. |
 
-All screenshots use sample data. Select an image to enlarge it.
+Hidden temperatures still appear during their alerts. In **Yellow / red** mode, choose how far above the limit a reading turns red. A CPU cooldown never silences a hotspot warning. Alerts are visual cues and cannot protect hardware from overheating.
 
-> **GPU tuning is optional.** An unstable setting can crash your game or computer. Save your work first. The timer only restores unconfirmed settings while LACT and the system remain responsive.
+## What happened an hour into the game?
 
-## DualSense controls
+![Temperature curves for one session](docs/img/en/history.png)
 
-| Input | Action |
+Couch Sensors samples every three seconds during detected Steam games. Browse your **last ten sessions** on one screen. Open a graph to see whether a temperature peak was brief or sustained. The KDE desktop viewer also supports manual recordings and CSV files.
+
+| Graphics and cooling | Crash reports |
 |---|---|
-| L3 + R3 together | Toggle the overlay while playing. Games still receive both clicks. |
-| L1 / R1 | Switch between the five tabs |
-| D-pad | Select a session, isolate a curve, adjust values or scroll |
-| Cross / Circle | Open or confirm / go back or cancel |
-| Triangle | Toggle automatic alerts |
-| Square | Stage stock GPU values, reset overlay settings or compare process exits, depending on the tab |
+| ![GPU settings with Zero RPM](docs/img/en/gpu.png) | ![Local Unreal reports](docs/img/en/reports.png) |
+| Stage LACT voltage offset and power limit changes in 5 mV and 5 W steps. On supported cards, **Zero RPM** lets the fans stop when the GPU is cool. Review the changes before starting a timed trial. | For *Cronos: The New Dawn* and *SILENT HILL: Townfall*, compare local Unreal reports with ordinary exits. Look for an exit request before the failure. A process exit alone does not establish a crash. |
+
+> Unstable GPU settings can crash the game or computer. Save your work first. Automatic rollback requires a responsive system and LACT daemon.
+
+## Controller layout
+
+![System settings showing the Xbox layout](docs/img/en/system.png)
+
+Open **System** to choose PlayStation or Xbox prompts, change languages or check for updates on demand. A physical Xbox controller has yet to be tested.
+
+| PlayStation | Xbox | Action |
+|---|---|---|
+| L3 + R3 | LS + RS | Toggle the in-game overlay |
+| L1 / R1 | LB / RB | Switch main tabs |
+| L2 / R2 | LT / RT | Switch overlay sections |
+| D-pad | D-pad | Select and adjust |
+| ✕ / ○ | A / B | Confirm or go back |
+| △ | Y | Toggle automatic alerts |
+| □ | X | Reset the current overlay section or stage stock GPU voltage and power values |
+
+Games also receive the stick clicks and optional keyboard shortcut. Gamescope reports FPS at intervals. A dash means no usable reading is available. Screenshots use sample data.
 
 ## Install
 
 Designed around **Bazzite KDE, native Steam, Gamescope, a single AMD Radeon GPU, Ryzen and a USB DualSense**. Check the [hardware and software matrix](docs/COMPATIBILITY.md) before installing. This is an independent community project.
 
-1. Download the [release ZIP](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/download/v1.2.0/Couch-Sensors-for-Bazzite-Gamescope-v1.2.0.zip) and [checksum](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/download/v1.2.0/SHA256SUMS). Verify and extract the ZIP using the [setup guide](docs/INSTALL.en.md).
+1. Download the [release ZIP](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/download/v1.3.0/Couch-Sensors-for-Bazzite-Gamescope-v1.3.0.zip) and [checksum](https://github.com/heedware/Couch-Sensors-for-Bazzite-Gamescope/releases/download/v1.3.0/SHA256SUMS). Verify and extract the ZIP using the [setup guide](docs/INSTALL.en.md).
 2. Start Steam in desktop mode. Open a terminal in the extracted folder and run the commands below as your regular user.
-3. Return to Gaming Mode and launch **Sensor History** from your Steam library. The monitoring services start independently.
+3. Return to Gaming Mode and launch **Couch Sensors** (existing shortcuts may say *Sensor History*) from your Steam library. The monitoring services start independently.
 
 ```bash
 bash check.sh

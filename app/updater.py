@@ -10,13 +10,19 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-VERSION = '1.2.0'
+VERSION = '1.3.0'
 PROJECT = 'Couch-Sensors-for-Bazzite-Gamescope'
 REPO = 'heedware/' + PROJECT
 API = 'https://api.github.com/repos/' + REPO
 REPO_ID = 1514976588
 HOME = Path.home()
-MANIFEST = Path('.local/share/bazzite-gaming-control-center/manifest.json')
+MANIFEST = Path('.local/share/couch-sensors/manifest.json')
+
+def manifest_path(home):
+    # Updaters shipped before 1.3 store their integrity records here.
+    previous = home/'.local/share/bazzite-gaming-control-center/manifest.json'
+    current = home/MANIFEST
+    return previous if not current.exists() and previous.is_file() else current
 LIMIT = 16 * 1024 * 1024
 
 def version(v):
@@ -63,7 +69,7 @@ def apply(release,data,home=HOME):
         raise ValueError('Expected a newer version')
     if 'sha256:'+hashlib.sha256(data).hexdigest()!=digest:
         raise ValueError('Checksum mismatch')
-    state=home/MANIFEST
+    state=manifest_path(home)
     if state.is_symlink() or not state.resolve().is_relative_to(home.resolve()):
         raise ValueError('Invalid manifest')
     meta=json.loads(state.read_text())

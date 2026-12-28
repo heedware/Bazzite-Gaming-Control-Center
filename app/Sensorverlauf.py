@@ -9,7 +9,7 @@ root=Path(__file__).resolve().parent
 history=Path.home()/'.local/share/sensorverlauf/sitzungen'
 unit='sensorverlauf-'+str(os.getuid())+'.service'
 GLib.set_prgname('Sensorverlauf')
-GLib.set_application_name('Sensorverlauf')
+GLib.set_application_name('Couch Sensors')
 app=Gtk.Application(application_id='de.local.Sensorverlauf')
 names=['GPU','Hotspot',tr('Video memory','Grafikspeicher'),'CPU',tr('GPU power','GPU-Leistung'),tr('Fan','Lüfter'),tr('GPU load','GPU-Auslastung'),tr('GPU clock','GPU-Takt'),tr('Voltage offset','Spannungsoffset'),tr('Power limit','Powerlimit')]
 units=['°C']*4+['W',tr('RPM','U/min'),'%','MHz','mV','W']
@@ -30,7 +30,7 @@ def color(c,h):
 def stamp(v):return datetime.datetime.fromtimestamp(v).strftime('%H:%M:%S')
 class View:
  def __init__(self):
-  self.win=Gtk.ApplicationWindow(application=app,title=tr('Sensor History','Sensorverlauf'),default_width=960,default_height=610)
+  self.win=Gtk.ApplicationWindow(application=app,title='Couch Sensors',default_width=960,default_height=610)
   self.win.set_hide_on_close(False)
   css=Gtk.CssProvider()
   css.load_from_data(b'window {background:#0d1620;color:#e6eff9;} .main {padding:24px;} .title {font-size:24px;font-weight:bold;} .muted {color:#a1b7ce;} .panel {background:#162433;border-radius:14px;padding:16px;} button {border-radius:8px;padding:9px;} .go {background:#55dfbf;color:#10242e;font-weight:bold;border:none;} .stat {font-size:19px;font-weight:bold;}')
@@ -183,7 +183,7 @@ class Tray(dbus.service.Object):
  def __init__(self):
   self.bus=dbus.SessionBus()
   super().__init__(self.bus,'/StatusNotifierItem')
-  self.values={'Category':'SystemServices','Id':'Sensorverlauf','Title':'Sensorverlauf','Status':'Active','IconName':str(root/'Sensorverlauf.svg'),'ItemIsMenu':dbus.Boolean(False),'Menu':dbus.ObjectPath('/NO_DBUSMENU'),'WindowId':dbus.UInt32(0)}
+  self.values={'Category':'SystemServices','Id':'Sensorverlauf','Title':'Couch Sensors','Status':'Active','IconName':str(root/'Sensorverlauf.svg'),'ItemIsMenu':dbus.Boolean(False),'Menu':dbus.ObjectPath('/NO_DBUSMENU'),'WindowId':dbus.UInt32(0)}
   watcher=self.bus.get_object('org.kde.StatusNotifierWatcher','/StatusNotifierWatcher')
   watcher.RegisterStatusNotifierItem('/StatusNotifierItem',dbus_interface='org.kde.StatusNotifierWatcher')
  @dbus.service.method(props,in_signature='s',out_signature='a{sv}')
