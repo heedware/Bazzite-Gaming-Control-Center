@@ -33,6 +33,7 @@ class Meter:
 g.update(tab=1,detail=False,active=(0,300),draft=[0,300],ranges=((-200,0),(231,374)),gpu_ready=True,cardname='AMD Radeon RX 9070 XT',meters=Meter())
 render('gpu')
 g.update(tab=2,cursor=1,settings={k:item[0] for k,item in b.fields.items()});render('osd')
+g['canvas'](3840,2160);render('overlay-settings-4k');g['canvas'](1600,900)
 g.update(tab=3,cursor=0,reports=[('Cronos','18.01.2026   21:10:00','Beim Beenden','Speicherzugriff',''),('Townfall','16.01.2026   19:25:00','Im Betrieb','Speicherzugriff','') ])
 g['reports']=[(n,t,tr('During exit','Beim Beenden') if i==0 else tr('In game','Im Betrieb'),tr('Memory access','Speicherzugriff'),m) for i,(n,t,_,__,m) in enumerate(g['reports'])]
 render('reports')

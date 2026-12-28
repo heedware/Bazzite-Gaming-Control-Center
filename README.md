@@ -26,9 +26,11 @@ Imagine the CPU reaches **82 °C** during a fight. The panel appears in the uppe
 
 **Triangle** in Sensor History toggles automatic alerts. Set your own thresholds and duration in **Overlay settings**. A panel you opened with **L3 + R3** stays open until you close it. Alerts are visual cues, not thermal protection.
 
-## Adjust the overlay without leaving Gaming Mode
+## Overlay settings
 
-[![Overlay settings with a live layout preview and sample readings](docs/img/en/osd.png)](docs/img/en/osd.png)
+![Overlay settings with example readings](docs/img/en/overlay-settings-4k.png)
+
+[View full 4K screenshot](docs/img/en/overlay-settings-4k.png)
 
 Use the D-pad to adjust **size, opacity, CPU threshold, GPU hotspot threshold and alert duration**. The preview uses sample values so you can see the warning colors without heating up your hardware. Changes are saved locally.
 

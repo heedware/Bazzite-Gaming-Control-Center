@@ -26,9 +26,11 @@ Stell dir vor, die CPU erreicht mitten im Spiel **82 °C**. Das OSD erscheint ob
 
 **Dreieck** schaltet in der App die automatischen Warnungen ein und aus. Schwellen und Dauer lassen sich anpassen. Ein mit **L3 + R3** geöffnetes OSD bleibt sichtbar, bis du es wieder schließt. Die Warnungen sind Hinweise und ersetzen keinen Überhitzungsschutz.
 
-## Vom Sofa aus einstellen
+## OSD-Einstellungen
 
-[![OSD-Einstellungen und Vorschau im Gaming-Modus](docs/img/de/osd.png)](docs/img/de/osd.png)
+![OSD-Einstellungen mit Beispielwerten](docs/img/de/overlay-settings-4k.png)
+
+[In voller 4K-Auflösung öffnen](docs/img/de/overlay-settings-4k.png)
 
 Mit dem Steuerkreuz änderst du **Größe, Deckkraft, CPU-Grenze, Hotspot-Grenze und Anzeigedauer**. Die Vorschau zeigt die Warnfarben mit Beispielwerten. Änderungen werden sofort lokal gespeichert.
 
